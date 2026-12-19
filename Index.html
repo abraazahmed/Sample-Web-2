@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drivo — Rent the car that fits your journey</title>
+  <meta name="description" content="Transparent daily rates, instant confirmation and free cancellation. Rent sedans, SUVs, sports and electric cars from 120+ locations." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%232F52F0'/><path d='M9 22 14 10h4l-5 12H9Z' fill='white'/><path d='M16.5 22 21.5 10H24l-5 12h-2.5Z' fill='white' fill-opacity='.7'/></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            ink: { DEFAULT: '#0B1020', 700: '#1A2035', 500: '#4A5268', 400: '#7A8399', 300: '#A9B0C0' },
+            brand: { 50: '#EEF2FF', 100: '#E0E7FF', 200: '#C7D2FE', 500: '#3D63FF', 600: '#2F52F0', 700: '#2443D1' },
+            canvas: '#F6F7FB',
+            line: '#E8EAF0'
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(16,24,40,.04), 0 8px 24px -8px rgba(16,24,40,.10)',
+            card: '0 1px 2px rgba(16,24,40,.05), 0 18px 44px -18px rgba(16,24,40,.20)',
+            glow: '0 12px 28px -10px rgba(47,82,240,.6)'
+          },
+          borderRadius: { '4xl': '2rem' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: light; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #0B1020; background: #fff; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ---------- Typography helpers ---------- */
+    .eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #2F52F0; }
+    .eyebrow::before { content: ''; width: 1.5rem; height: 2px; border-radius: 2px; background: currentColor; opacity: .6; }
+    .h2 { font-weight: 800; font-size: clamp(1.75rem, 3.2vw, 2.6rem); line-height: 1.1; letter-spacing: -.02em; }
+
+    /* ---------- Buttons ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font-weight: 600; font-size: .875rem; line-height: 1; border-radius: .875rem; padding: .75rem 1.125rem; transition: all .2s ease; white-space: nowrap; cursor: pointer; border: 1px solid transparent; }
+    .btn:focus-visible { outline: 2px solid #2F52F0; outline-offset: 2px; }
+    .btn-primary { background: linear-gradient(180deg, #4A6BFF 0%, #2F52F0 100%); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 22px -10px rgba(47,82,240,.7); }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 16px 28px -12px rgba(47,82,240,.8); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-ghost { background: #fff; color: #0B1020; border-color: #E8EAF0; }
+    .btn-ghost:hover { border-color: #C9CFDC; background: #F9FAFC; }
+    .btn-dark { background: #0B1020; color: #fff; }
+    .btn-dark:hover { background: #1A2035; }
+    .btn-white { background: #fff; color: #0B1020; }
+    .btn-white:hover { background: #EEF1F8; }
+    .btn-lg { padding: .95rem 1.5rem; font-size: .95rem; border-radius: 1rem; }
+    .icon-btn { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .75rem; border: 1px solid #E8EAF0; background: #fff; color: #1A2035; transition: all .2s; cursor: pointer; flex: none; }
+    .icon-btn:hover { border-color: #C9CFDC; background: #F9FAFC; }
+    .icon-btn:focus-visible { outline: 2px solid #2F52F0; outline-offset: 2px; }
+
+    /* ---------- Chips / badges ---------- */
+    .chip { display: inline-flex; align-items: center; gap: .375rem; padding: .5rem .875rem; border-radius: 999px; font-size: .8125rem; font-weight: 600; border: 1px solid #E8EAF0; background: #fff; color: #4A5268; transition: all .2s; white-space: nowrap; cursor: pointer; }
+    .chip:hover { border-color: #2F52F0; color: #2F52F0; }
+    .chip.is-active { background: #0B1020; border-color: #0B1020; color: #fff; }
+    .badge { display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-radius: 999px; font-size: .6875rem; font-weight: 700; letter-spacing: .02em; background: #fff; color: #0B1020; box-shadow: 0 2px 10px rgba(11,16,32,.14); }
+
+    /* ---------- Form fields ---------- */
+    .field { position: relative; display: flex; align-items: center; gap: .75rem; padding: .7rem .9rem; border: 1px solid #E8EAF0; border-radius: 1rem; background: #FAFBFD; transition: border-color .2s, box-shadow .2s, background .2s; min-height: 60px; }
+    .field:hover { border-color: #CDD3E0; }
+    .field:focus-within { border-color: #2F52F0; background: #fff; box-shadow: 0 0 0 4px rgba(47,82,240,.1); }
+    .f-icon { flex: none; width: 2.25rem; height: 2.25rem; border-radius: .75rem; display: grid; place-items: center; background: #EEF2FF; color: #2F52F0; }
+    .f-label { display: block; font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #7A8399; }
+    .field input, .field select { font-size: .875rem; font-weight: 600; color: #0B1020; background: transparent; border: 0; outline: 0; width: 100%; padding: 0; min-width: 0; }
+    .field input::placeholder { color: #A9B0C0; font-weight: 500; }
+    input[type=date]::-webkit-calendar-picker-indicator { opacity: .5; cursor: pointer; }
+    input[type=date]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
+
+    .time-select { appearance: none; -webkit-appearance: none; font-size: .72rem; font-weight: 700; color: #2F52F0; background: #EEF2FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%232F52F0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .35rem center; border: 0; border-radius: 999px; padding: .22rem 1.2rem .22rem .55rem; cursor: pointer; outline: none; }
+    .time-select:focus-visible { box-shadow: 0 0 0 3px rgba(47,82,240,.25); }
+
+    .select-pill { appearance: none; -webkit-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234A5268' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .65rem center; border: 1px solid #E8EAF0; border-radius: .75rem; padding: .6rem 2rem .6rem .75rem; font-size: .8125rem; font-weight: 600; color: #1A2035; cursor: pointer; transition: border-color .2s; }
+    .select-pill:hover { border-color: #C9CFDC; }
+    .select-pill:focus-visible { outline: 2px solid #2F52F0; outline-offset: 2px; }
+
+    .input { width: 100%; border-radius: .875rem; border: 1px solid #E8EAF0; background: #fff; padding: .7rem .9rem; font-size: .875rem; color: #0B1020; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .input::placeholder { color: #A9B0C0; }
+    .input:focus { border-color: #2F52F0; box-shadow: 0 0 0 4px rgba(47,82,240,.1); }
+    .input.is-invalid { border-color: #E11D48; box-shadow: 0 0 0 4px rgba(225,29,72,.08); }
+
+    .check { appearance: none; -webkit-appearance: none; width: 1.15rem; height: 1.15rem; border: 1.5px solid #C9CFDC; border-radius: .4rem; background: #fff; display: inline-grid; place-content: center; cursor: pointer; transition: all .15s; flex: none; margin: 0; }
+    .check::before { content: ''; width: .62rem; height: .62rem; transform: scale(0); transition: transform .15s; background: #fff; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); }
+    .check:checked { background: #2F52F0; border-color: #2F52F0; }
+    .check:checked::before { transform: scale(1); }
+    .check:focus-visible { outline: 2px solid #2F52F0; outline-offset: 2px; }
+
+    /* range slider */
+    input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(to right, #2F52F0 var(--val, 100%), #E8EAF0 var(--val, 100%)); outline: none; cursor: pointer; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #2F52F0; box-shadow: 0 4px 10px rgba(47,82,240,.35); transition: transform .15s; }
+    input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+    input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #2F52F0; box-shadow: 0 4px 10px rgba(47,82,240,.35); }
+
+    /* ---------- Search grid ---------- */
+    .search-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    .search-grid > * { min-width: 0; }
+    .search-grid > .sg-btn { grid-column: 1 / -1; }
+    @media (min-width: 768px) {
+      .search-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search-grid > .sg-loc { grid-column: span 2; }
+      .search-grid.diff-drop > .sg-loc { grid-column: span 1; }
+    }
+    @media (min-width: 1024px) {
+      .search-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .search-grid > .sg-loc, .search-grid > .sg-date { grid-column: span 3; }
+      .search-grid > .sg-btn { grid-column: span 3; }
+      .search-grid.diff-drop > .sg-loc { grid-column: span 6; }
+      .search-grid.diff-drop > .sg-date { grid-column: span 3; }
+      .search-grid.diff-drop > .sg-btn { grid-column: span 6; }
+    }
+
+    /* ---------- Cards ---------- */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .card-anim { animation: fadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+    .list-view { grid-template-columns: minmax(0, 1fr) !important; }
+    .list-view article { flex-direction: row; }
+    .list-view article .card-media { width: 36%; aspect-ratio: auto; min-height: 230px; flex-shrink: 0; }
+    @media (max-width: 640px) {
+      .list-view article { flex-direction: column; }
+      .list-view article .card-media { width: 100%; aspect-ratio: 16 / 10; min-height: 0; }
+    }
+
+    /* ---------- Tabs / accordion ---------- */
+    .tab-btn { padding: .8rem .25rem; margin-right: 1.5rem; font-size: .875rem; font-weight: 600; color: #7A8399; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; cursor: pointer; }
+    .tab-btn:hover { color: #0B1020; }
+    .tab-btn.is-active { color: #0B1020; border-color: #2F52F0; }
+    .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }
+    .acc-panel.is-open { grid-template-rows: 1fr; }
+    .acc-panel > div { overflow: hidden; }
+    .mode-btn { color: #7A8399; transition: all .2s; cursor: pointer; }
+    .mode-btn.is-active { background: #fff; color: #0B1020; box-shadow: 0 1px 3px rgba(11,16,32,.12); }
+
+    /* ---------- Misc ---------- */
+    .bg-grid { background-image: radial-gradient(rgba(11,16,32,.08) 1px, transparent 1px); background-size: 22px 22px; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .marquee-track { display: flex; width: max-content; animation: marquee 36s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .pay-option { display: flex; align-items: center; gap: .5rem; padding: .75rem; border: 1px solid #E8EAF0; border-radius: .875rem; cursor: pointer; font-size: .8125rem; font-weight: 600; color: #4A5268; transition: all .15s; }
+    .pay-option:has(input:checked) { border-color: #2F52F0; background: #EEF2FF; color: #0B1020; box-shadow: 0 0 0 3px rgba(47,82,240,.08); }
+    .menu-item { display: flex; align-items: center; gap: .6rem; width: 100%; padding: .6rem .75rem; border-radius: .75rem; font-size: .875rem; font-weight: 600; color: #1A2035; text-align: left; transition: background .15s; }
+    .menu-item:hover { background: #F6F7FB; }
+    #bookingCard { scroll-margin-top: 90px; }
+    @keyframes pop { 0% { transform: scale(.5); opacity: 0; } 60% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+    .success-pop { animation: pop .6s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+    .shake { animation: shake .35s ease; }
+
+    /* toasts */
+    #toasts { position: fixed; z-index: 100; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; gap: .5rem; pointer-events: none; }
+    .toast { display: flex; align-items: center; gap: .625rem; background: #0B1020; color: #fff; padding: .75rem 1rem; border-radius: .875rem; font-size: .875rem; font-weight: 500; box-shadow: 0 18px 40px -12px rgba(11,16,32,.55); transform: translateY(14px); opacity: 0; transition: all .32s cubic-bezier(.2,.7,.2,1); max-width: 340px; }
+    .toast.show { transform: none; opacity: 1; }
+    .toast-icon { width: 1.5rem; height: 1.5rem; border-radius: 999px; background: #2F52F0; display: grid; place-items: center; flex: none; }
+    @media (max-width: 640px) { #toasts { left: 1rem; right: 1rem; bottom: 5.25rem; } .toast { max-width: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .card-anim, .marquee-track, .success-pop { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-ink antialiased selection:bg-brand-100 selection:text-brand-700">
+  <a href="#fleet" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-xl">Skip to cars</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <div class="hidden md:block bg-ink text-white/75 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <span class="inline-flex items-center gap-1.5"><i data-icon="check" class="w-3.5 h-3.5 text-emerald-400"></i> Free cancellation up to 24h before pick-up</span>
+        <span class="hidden lg:inline-flex items-center gap-1.5"><i data-icon="shield" class="w-3.5 h-3.5 text-brand-200"></i> Full coverage available</span>
+        <span class="hidden xl:inline-flex items-center gap-1.5"><i data-icon="headphones" class="w-3.5 h-3.5 text-brand-200"></i> 24/7 roadside assistance</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="tel:+18005550199" class="inline-flex items-center gap-1.5 hover:text-white transition"><i data-icon="phone" class="w-3.5 h-3.5"></i> +1 (800) 555-0199</a>
+        <span class="text-white/25">|</span>
+        <span>Open 24 hours · 7 days</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-line/80 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-2.5 shrink-0" aria-label="Drivo home">
+        <svg class="w-9 h-9" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A6BFF"/><stop offset="1" stop-color="#2443D1"/></linearGradient></defs>
+          <rect width="32" height="32" rx="9" fill="url(#lg)"/>
+          <path d="M9 22 14 10h4l-5 12H9Z" fill="#fff"/>
+          <path d="M16.5 22 21.5 10H24l-5 12h-2.5Z" fill="#fff" fill-opacity=".7"/>
+        </svg>
+        <span class="font-display font-extrabold text-xl tracking-tight text-ink">Drivo</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
+        <a href="#hero" class="nav-link rounded-xl px-3.5 py-2 text-sm font-semibold text-ink-500 hover:text-ink hover:bg-canvas transition" data-nav="hero">Home</a>
+        <a href="#fleet" class="nav-link rounded-xl px-3.5 py-2 text-sm font-semibold text-ink-500 hover:text-ink hover:bg-canvas transition" data-nav="fleet">Fleet</a>
+        <a href="#how" class="nav-link rounded-xl px-3.5 py-2 text-sm font-semibold text-ink-500 hover:text-ink hover:bg-canvas transition" data-nav="how">How it works</a>
+        <a href="#why" class="nav-link rounded-xl px-3.5 py-2 text-sm font-semibold text-ink-500 hover:text-ink hover:bg-canvas transition" data-nav="why">Why Drivo</a>
+        <a href="#reviews" class="nav-link rounded-xl px-3.5 py-2 text-sm font-semibold text-ink-500 hover:text-ink hover:bg-canvas transition" data-nav="reviews">Reviews</a>
+        <a href="#faq" class="nav-link rounded-xl px-3.5 py-2 text-sm font-semibold text-ink-500 hover:text-ink hover:bg-canvas transition" data-nav="faq">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <label class="sr-only" for="currencySelect">Currency</label>
+        <select id="currencySelect" class="select-pill !py-2">
+          <option value="USD">USD $</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+        </select>
+
+        <button type="button" id="savedBtn" class="icon-btn relative" aria-label="Saved cars">
+          <i data-icon="heart" class="w-4 h-4"></i>
+          <span id="savedCount" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold grid place-items-center">0</span>
+        </button>
+        <button type="button" id="tripsBtn" class="icon-btn relative" aria-label="My trips">
+          <i data-icon="calendar" class="w-4 h-4"></i>
+          <span id="tripsCount" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold grid place-items-center">0</span>
+        </button>
+
+        <div class="relative hidden sm:block" id="userWrap">
+          <button type="button" id="signInBtn" class="btn btn-ghost">Sign in</button>
+          <button type="button" id="userBtn" class="hidden items-center gap-2 rounded-xl border border-line bg-white p-1 pr-3 text-sm font-semibold text-ink hover:border-ink-300 transition">
+            <span id="userInitials" class="w-8 h-8 rounded-lg bg-brand-600 text-white grid place-items-center text-xs font-bold">AM</span>
+            <span id="userName" class="max-w-[90px] truncate">Alex</span>
+          </button>
+          <div id="userMenu" class="hidden absolute right-0 top-[calc(100%+8px)] w-52 bg-white rounded-2xl border border-line shadow-card p-2 z-50">
+            <button type="button" class="menu-item" data-user="trips"><i data-icon="calendar" class="w-4 h-4 text-ink-400"></i> My trips</button>
+            <button type="button" class="menu-item" data-user="saved"><i data-icon="heart" class="w-4 h-4 text-ink-400"></i> Saved cars</button>
+            <button type="button" class="menu-item !text-rose-600" data-user="out"><i data-icon="logOut" class="w-4 h-4"></i> Sign out</button>
+          </div>
+        </div>
+
+        <a href="#fleet" class="hidden md:inline-flex btn btn-primary">Browse cars</a>
+
+        <button type="button" id="menuBtn" class="lg:hidden icon-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <i data-icon="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-line bg-white">
+      <div class="max-w-7xl mx-auto px-4 py-4 space-y-1">
+        <a href="#hero" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-canvas">Home</a>
+        <a href="#fleet" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-canvas">Fleet</a>
+        <a href="#how" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-canvas">How it works</a>
+        <a href="#why" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-canvas">Why Drivo</a>
+        <a href="#reviews" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-canvas">Reviews</a>
+        <a href="#faq" class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-canvas">FAQ</a>
+        <div class="pt-3 mt-2 border-t border-line flex items-center gap-2">
+          <button type="button" id="signInBtnMobile" class="btn btn-ghost flex-1">Sign in</button>
+          <a href="#fleet" class="btn btn-primary flex-1">Browse cars</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section id="hero" class="relative overflow-hidden">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/80 via-white to-white"></div>
+      <div class="absolute inset-x-0 top-0 -z-10 h-[560px] bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]"></div>
+      <div class="absolute -top-28 -right-28 -z-10 w-[520px] h-[520px] rounded-full bg-brand-200/45 blur-3xl"></div>
+      <div class="absolute top-40 -left-32 -z-10 w-[380px] h-[380px] rounded-full bg-amber-200/30 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-16 pb-10">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+          <!-- copy -->
+          <div class="lg:col-span-6 max-w-2xl">
+            <div class="inline-flex items-center gap-2.5 rounded-full bg-white border border-line pl-1.5 pr-3.5 py-1.5 shadow-soft">
+              <span class="flex -space-x-2">
+                <span class="w-6 h-6 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 text-white text-[10px] font-bold grid place-items-center ring-2 ring-white">HL</span>
+                <span class="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 text-white text-[10px] font-bold grid place-items-center ring-2 ring-white">MT</span>
+                <span class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white text-[10px] font-bold grid place-items-center ring-2 ring-white">PS</span>
+              </span>
+              <span class="text-xs font-bold text-ink">4.9/5</span>
+              <span class="text-xs text-ink-400">from 12,400+ renters</span>
+            </div>
+
+            <h1 class="mt-6 font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-tight text-ink">
+              Find the car that fits your
+              <span class="relative inline-block text-brand-600">journey
+                <svg class="absolute -bottom-1.5 left-0 w-full h-3 text-brand-200" viewBox="0 0 200 12" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M2 9C40 2 80 2 100 6s60 4 98-3" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+              </span>
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg text-ink-500 leading-relaxed max-w-xl">
+              Transparent daily rates, instant confirmation and free cancellation. Choose from 120+ locations and collect your keys in under five minutes.
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#fleet" class="btn btn-primary btn-lg">Explore the fleet <i data-icon="arrowRight" class="w-4 h-4"></i></a>
+              <a href="#how" class="btn btn-ghost btn-lg"><i data-icon="play" class="w-4 h-4 text-brand-600"></i> How it works</a>
+            </div>
+
+            <dl class="mt-9 grid grid-cols-3 gap-4 sm:gap-8 max-w-md">
+              <div>
+                <dd class="font-display font-extrabold text-2xl sm:text-3xl text-ink"><span data-count="120" data-dec="0" data-suffix="+">120+</span></dd>
+                <dt class="text-xs text-ink-400 mt-0.5">Locations</dt>
+              </div>
+              <div>
+                <dd class="font-display font-extrabold text-2xl sm:text-3xl text-ink"><span data-count="4.9" data-dec="1" data-suffix="★">4.9★</span></dd>
+                <dt class="text-xs text-ink-400 mt-0.5">Average rating</dt>
+              </div>
+              <div>
+                <dd class="font-display font-extrabold text-2xl sm:text-3xl text-ink"><span data-count="12" data-dec="0" data-suffix="k+">12k+</span></dd>
+                <dt class="text-xs text-ink-400 mt-0.5">Happy renters</dt>
+              </div>
+            </dl>
+          </div>
+
+          <!-- hero slider -->
+          <div class="lg:col-span-6 relative sm:px-4 lg:px-0">
+            <div id="heroWrap" class="relative rounded-[28px] sm:rounded-[32px] overflow-hidden bg-ink aspect-[5/4] sm:aspect-[16/11] shadow-2xl ring-1 ring-ink/5">
+              <div id="heroSlides" class="absolute inset-0"></div>
+
+              <div class="absolute left-4 top-4 sm:left-6 sm:top-6 flex items-center gap-2">
+                <span class="badge"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Available today</span>
+              </div>
+              <div class="absolute right-4 top-4 sm:right-6 sm:top-6 flex items-center gap-2">
+                <button type="button" id="heroPrev" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur text-white grid place-items-center transition" aria-label="Previous car"><i data-icon="chevronLeft" class="w-4 h-4"></i></button>
+                <button type="button" id="heroNext" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur text-white grid place-items-center transition" aria-label="Next car"><i data-icon="chevronRight" class="w-4 h-4"></i></button>
+              </div>
+              <div id="heroDots" class="absolute left-4 bottom-[calc(100%-2.75rem)] hidden"></div>
+            </div>
+
+            <!-- floating cards -->
+            <div class="hidden sm:flex items-center gap-3 absolute -left-2 lg:-left-6 -top-5 bg-white rounded-2xl shadow-card border border-line p-3 pr-4">
+              <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 grid place-items-center"><i data-icon="zap" class="w-5 h-5"></i></span>
+              <div>
+                <p class="text-xs font-bold text-ink">Instant confirmation</p>
+                <p class="text-[11px] text-ink-400">No deposit · Pay at pick-up</p>
+              </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-3 absolute -right-2 lg:-right-5 -bottom-5 bg-white rounded-2xl shadow-card border border-line p-3 pr-4">
+              <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 grid place-items-center"><i data-icon="calendar" class="w-5 h-5"></i></span>
+              <div>
+                <p class="text-xs font-bold text-ink">Your trip</p>
+                <p id="floatingTrip" class="text-[11px] text-ink-400">3 days · from $147</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= BOOKING / SEARCH WIDGET ================= -->
+        <form id="searchForm" class="mt-10 lg:mt-14 bg-white rounded-3xl border border-line shadow-card p-4 sm:p-6 relative z-10" novalidate>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="inline-flex p-1 rounded-xl bg-canvas border border-line" role="group" aria-label="Rental mode">
+              <button type="button" class="mode-btn is-active rounded-lg px-3.5 py-1.5 text-xs font-semibold" data-mode="daily">Daily rental</button>
+              <button type="button" class="mode-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold" data-mode="hourly">Hourly</button>
+            </div>
+
+            <label class="inline-flex items-center gap-2.5 text-sm text-ink-500 cursor-pointer select-none">
+              <input type="checkbox" id="diffDrop" class="sr-only peer" />
+              <span class="w-10 h-6 rounded-full bg-line peer-checked:bg-brand-600 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:shadow after:transition peer-checked:after:translate-x-4 peer-focus-visible:ring-4 peer-focus-visible:ring-brand-500/20"></span>
+              Return to a different location
+            </label>
+          </div>
+
+          <div id="searchGrid" class="search-grid">
+            <div class="sg-loc"><div class="dd relative" id="ddPickup" data-icon="mapPin"></div></div>
+            <div class="sg-loc hidden" id="fDropLoc"><div class="dd relative" id="ddDropoff" data-icon="navigation"></div></div>
+
+            <div class="sg-date field">
+              <span class="f-icon"><i data-icon="calendar" class="w-4 h-4"></i></span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="f-label" for="pickDate">Pick-up</label>
+                  <select id="pickTime" class="time-select" aria-label="Pick-up time"></select>
+                </div>
+                <input id="pickDate" type="date" />
+              </div>
+            </div>
+
+            <div class="sg-date field">
+              <span class="f-icon"><i data-icon="calendar" class="w-4 h-4"></i></span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="f-label" for="dropDate">Drop-off</label>
+                  <select id="dropTime" class="time-select" aria-label="Drop-off time"></select>
+                </div>
+                <input id="dropDate" type="date" />
+              </div>
+            </div>
+
+            <div class="sg-btn flex">
+              <button type="submit" class="btn btn-primary btn-lg w-full min-h-[60px]">Search <i data-icon="search" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-line/80 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+              <span class="text-xs font-semibold text-ink-400 shrink-0">Popular:</span>
+              <button type="button" class="chip !py-1.5 !text-xs" data-quick="Electric"><i data-icon="zap" class="w-3.5 h-3.5"></i> Electric</button>
+              <button type="button" class="chip !py-1.5 !text-xs" data-quick="SUV"><i data-icon="truck" class="w-3.5 h-3.5"></i> SUV</button>
+              <button type="button" class="chip !py-1.5 !text-xs" data-quick="Sports"><i data-icon="gauge" class="w-3.5 h-3.5"></i> Sports</button>
+              <button type="button" class="chip !py-1.5 !text-xs" data-quick="budget"><i data-icon="tag" class="w-3.5 h-3.5"></i> Budget picks</button>
+              <button type="button" class="chip !py-1.5 !text-xs" data-quick="7seats"><i data-icon="users" class="w-3.5 h-3.5"></i> 7 seats</button>
+            </div>
+            <p id="tripSummary" class="text-sm text-ink-500 flex items-center gap-2"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= BRANDS ================= -->
+    <section class="py-8 border-y border-line/70 bg-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">Rent from 40+ of the world's best brands</p>
+      </div>
+      <div class="relative mt-6 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+        <div class="marquee-track gap-12 sm:gap-16 items-center" id="brandTrack"></div>
+      </div>
+    </section>
+
+    <!-- ================= FLEET ================= -->
+    <section id="fleet" class="scroll-mt-20 py-16 lg:py-24 bg-canvas">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="eyebrow">Our fleet</span>
+            <h2 class="h2 mt-2">Choose your ride</h2>
+            <p class="mt-2.5 text-ink-500 max-w-xl">Every car is inspected, detailed and sanitised before each trip. Prices include basic insurance and 24/7 support.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live availability</span>
+          </div>
+        </div>
+
+        <!-- category pills -->
+        <div id="categoryPills" class="mt-7 flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <div class="mt-8 grid lg:grid-cols-12 gap-8 items-start">
+          <!-- filters -->
+          <div id="filtersBackdrop" class="hidden fixed inset-0 z-40 bg-ink/50 backdrop-blur-sm lg:hidden"></div>
+          <aside id="filters" class="fixed inset-y-0 left-0 z-50 w-[320px] max-w-[88vw] bg-white p-5 overflow-y-auto -translate-x-full transition-transform duration-300 lg:static lg:z-auto lg:w-auto lg:max-w-none lg:p-0 lg:overflow-visible lg:translate-x-0 lg:col-span-3" aria-label="Filters">
+            <div class="lg:bg-white lg:rounded-3xl lg:border lg:border-line lg:p-5 lg:shadow-soft">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-bold text-base text-ink flex items-center gap-2"><i data-icon="sliders" class="w-4 h-4 text-brand-600"></i> Filters</h3>
+                <div class="flex items-center gap-3">
+                  <button type="button" id="resetFilters" class="text-xs font-semibold text-brand-600 hover:underline">Reset all</button>
+                  <button type="button" id="closeFilters" class="lg:hidden icon-btn !w-9 !h-9" aria-label="Close filters"><i data-icon="x" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+
+              <div class="mt-4 relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400"><i data-icon="search" class="w-4 h-4"></i></span>
+                <input id="filterSearch" type="search" placeholder="Search make or model" class="input !pl-10" />
+              </div>
+
+              <div class="mt-6">
+                <div class="flex items-center justify-between">
+                  <span class="text-[13px] font-bold text-ink">Max price</span>
+                  <span id="priceLabel" class="text-sm font-bold text-brand-600">Any price</span>
+                </div>
+                <input id="priceRange" type="range" min="40" max="800" step="10" value="800" class="mt-3 w-full" aria-label="Maximum daily price" />
+                <div class="flex justify-between text-[11px] text-ink-400 mt-1.5"><span data-usd="40">$40</span><span>Any</span></div>
+              </div>
+
+              <fieldset class="mt-6">
+                <legend class="text-[13px] font-bold text-ink mb-1">Transmission</legend>
+                <div id="fg-transmission"></div>
+              </fieldset>
+
+              <fieldset class="mt-6">
+                <legend class="text-[13px] font-bold text-ink mb-1">Fuel type</legend>
+                <div id="fg-fuel"></div>
+              </fieldset>
+
+              <div class="mt-6">
+                <span class="block text-[13px] font-bold text-ink mb-2">Seats</span>
+                <div id="seatsPills" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <fieldset class="mt-6">
+                <legend class="text-[13px] font-bold text-ink mb-1">Features</legend>
+                <div id="fg-features"></div>
+              </fieldset>
+
+              <div class="mt-6 lg:hidden">
+                <button type="button" id="applyFiltersMobile" class="btn btn-primary btn-lg w-full">Show results</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- results -->
+          <div class="lg:col-span-9 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div class="min-w-0">
+                <p class="text-sm text-ink-500" aria-live="polite"><span id="resultCount" class="font-display font-extrabold text-base text-ink">12</span> cars available</p>
+                <div id="activeChips" class="flex flex-wrap items-center gap-1.5 mt-2"></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="openFilters" class="lg:hidden btn btn-ghost"><i data-icon="sliders" class="w-4 h-4"></i> Filters</button>
+                <label class="sr-only" for="sortSelect">Sort by</label>
+                <select id="sortSelect" class="select-pill">
+                  <option value="recommended">Sort: Recommended</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                  <option value="rating">Highest rated</option>
+                  <option value="newest">Newest models</option>
+                </select>
+                <div class="hidden sm:inline-flex p-1 rounded-xl border border-line bg-white">
+                  <button type="button" id="viewGrid" class="w-8 h-8 rounded-lg grid place-items-center bg-ink text-white transition" aria-label="Grid view"><i data-icon="grid" class="w-4 h-4"></i></button>
+                  <button type="button" id="viewList" class="w-8 h-8 rounded-lg grid place-items-center text-ink-400 hover:text-ink transition" aria-label="List view"><i data-icon="list" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <div id="carGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="how" class="scroll-mt-20 py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <span class="eyebrow">How it works</span>
+          <h2 class="h2 mt-2">From search to driveway in three steps</h2>
+          <p class="mt-3 text-ink-500">No queues, no counter upsells. Book online in two minutes and collect your keys from a self-service kiosk or our friendly desk.</p>
+        </div>
+
+        <div class="mt-12 grid md:grid-cols-3 gap-6">
+          <div class="reveal relative rounded-3xl border border-line bg-white p-6 sm:p-7 shadow-soft">
+            <span class="absolute right-6 top-5 font-display font-extrabold text-5xl text-brand-50 select-none">01</span>
+            <span class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 grid place-items-center"><i data-icon="search" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-display font-bold text-lg">Choose your car</h3>
+            <p class="mt-2 text-sm text-ink-500 leading-relaxed">Filter by category, budget, transmission or features. Every listing shows real photos, verified specs and the total for your dates.</p>
+          </div>
+          <div class="reveal relative rounded-3xl border border-line bg-white p-6 sm:p-7 shadow-soft" style="transition-delay:90ms">
+            <span class="absolute right-6 top-5 font-display font-extrabold text-5xl text-brand-50 select-none">02</span>
+            <span class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 grid place-items-center"><i data-icon="calendar" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-display font-bold text-lg">Set dates &amp; extras</h3>
+            <p class="mt-2 text-sm text-ink-500 leading-relaxed">Pick your pick-up window, add full coverage, a child seat or an extra driver. The price updates live — what you see is what you pay.</p>
+          </div>
+          <div class="reveal relative rounded-3xl border border-line bg-white p-6 sm:p-7 shadow-soft" style="transition-delay:180ms">
+            <span class="absolute right-6 top-5 font-display font-extrabold text-5xl text-brand-50 select-none">03</span>
+            <span class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 grid place-items-center"><i data-icon="key" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-display font-bold text-lg">Pick up &amp; drive</h3>
+            <p class="mt-2 text-sm text-ink-500 leading-relaxed">Show your licence and booking reference, sign on the tablet and you're on the road. Return it full, or add prepaid fuel at checkout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY DRIVO ================= -->
+    <section id="why" class="scroll-mt-20 py-16 lg:py-24 bg-canvas">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+          <div>
+            <span class="eyebrow">Why Drivo</span>
+            <h2 class="h2 mt-2">Everything you need,<br class="hidden sm:block" /> nothing you don't</h2>
+          </div>
+          <p class="text-ink-500 max-w-md">We built the rental experience we wanted as travellers: honest pricing, clean cars and humans available when you need them.</p>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-6 gap-5">
+          <div class="reveal md:col-span-4 relative overflow-hidden rounded-3xl bg-ink text-white p-6 sm:p-8 lg:p-10">
+            <div class="absolute -right-24 -bottom-24 w-72 h-72 rounded-full bg-brand-600/40 blur-3xl"></div>
+            <div class="relative grid sm:grid-cols-12 gap-8 items-center">
+              <div class="sm:col-span-7">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold"><i data-icon="sparkles" class="w-3.5 h-3.5 text-brand-200"></i> Transparent pricing</span>
+                <h3 class="mt-4 font-display font-extrabold text-2xl sm:text-3xl leading-tight">No hidden fees. Ever.</h3>
+                <p class="mt-3 text-white/70 text-sm sm:text-base leading-relaxed">Taxes, basic insurance and roadside assistance are included in every quote. You'll never discover a surprise charge at the counter.</p>
+              </div>
+              <div class="sm:col-span-5">
+                <div class="rounded-2xl bg-white/8 backdrop-blur border border-white/10 p-5 text-sm space-y-3">
+                  <div class="flex justify-between text-white/70"><span>3 days × $119</span><span class="text-white font-semibold">$357</span></div>
+                  <div class="flex justify-between text-white/70"><span>Basic insurance</span><span class="text-emerald-400 font-semibold">Included</span></div>
+                  <div class="flex justify-between text-white/70"><span>Roadside assistance</span><span class="text-emerald-400 font-semibold">Included</span></div>
+                  <div class="flex justify-between text-white/70"><span>Taxes &amp; fees</span><span class="text-white font-semibold">$43</span></div>
+                  <div class="pt-3 border-t border-white/15 flex justify-between items-baseline"><span class="font-semibold">Total</span><span class="font-display font-extrabold text-2xl">$400</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal md:col-span-2 rounded-3xl bg-white border border-line p-6 sm:p-7 shadow-soft" style="transition-delay:80ms">
+            <span class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 grid place-items-center"><i data-icon="refresh" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-display font-bold text-lg">Free cancellation</h3>
+            <p class="mt-2 text-sm text-ink-500 leading-relaxed">Plans change. Cancel or move your booking up to 24 hours before pick-up at no cost.</p>
+          </div>
+
+          <div class="reveal md:col-span-2 rounded-3xl bg-white border border-line p-6 sm:p-7 shadow-soft">
+            <span class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 grid place-items-center"><i data-icon="headphones" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-display font-bold text-lg">24/7 human support</h3>
+            <p class="mt-2 text-sm text-ink-500 leading-relaxed">Real people on chat and phone around the clock, plus roadside help wherever you're headed.</p>
+          </div>
+
+          <div class="reveal md:col-span-2 rounded-3xl bg-brand-600 text-white p-6 sm:p-7 shadow-glow" style="transition-delay:80ms">
+            <span class="w-12 h-12 rounded-2xl bg-white/15 grid place-items-center"><i data-icon="route" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-display font-bold text-lg">Unlimited mileage</h3>
+            <p class="mt-2 text-sm text-white/80 leading-relaxed">Drive as far as you like on most vehicles. Exotic cars include 150–250 miles per day.</p>
+          </div>
+
+          <div class="reveal md:col-span-2 rounded-3xl bg-white border border-line p-6 sm:p-7 shadow-soft" style="transition-delay:160ms">
+            <span class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 grid place-items-center"><i data-icon="map" class="w-6 h-6"></i></span>
+            <h3 class="mt-5 font-display font-bold text-lg">120+ pick-up points</h3>
+            <p class="mt-2 text-sm text-ink-500 leading-relaxed">Airports, downtown hubs and door-to-door delivery in six cities — with one-way returns welcome.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEAL BANNER ================= -->
+    <section class="py-10 lg:py-14 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative overflow-hidden rounded-4xl bg-ink text-white p-6 sm:p-10 lg:p-12">
+          <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-brand-600/45 blur-3xl"></div>
+          <div class="absolute left-1/3 -bottom-32 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl"></div>
+          <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold"><i data-icon="zap" class="w-3.5 h-3.5 text-amber-300"></i> Weekend special</span>
+              <h2 class="mt-4 font-display font-extrabold text-2xl sm:text-4xl leading-tight">15% off electric cars — this weekend only</h2>
+              <p class="mt-3 text-white/70 max-w-xl">Skip the fuel pump. Book any electric vehicle for a Friday–Sunday rental and save 15% with the code below. Free charging at every Drivo hub.</p>
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="button" data-copy="EV15" class="inline-flex items-center gap-2 rounded-xl border border-dashed border-white/35 bg-white/5 px-4 py-3 font-mono text-sm font-bold tracking-wider hover:bg-white/10 transition">EV15 <i data-icon="copy" class="w-4 h-4 text-white/70"></i></button>
+                <button type="button" data-apply="Electric" class="btn btn-white btn-lg">Browse electric cars</button>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1000&q=80" alt="Red electric sedan" data-name="Electric car" onerror="this.onerror=null;this.src=window.__fallback(this.dataset.name)" class="w-full aspect-[16/10] object-cover rounded-3xl ring-1 ring-white/10" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section id="reviews" class="scroll-mt-20 py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-4 reveal">
+            <span class="eyebrow">Reviews</span>
+            <h2 class="h2 mt-2">Loved by 12,400+ drivers</h2>
+            <p class="mt-3 text-ink-500">Verified reviews from real rentals. We publish every rating — the good and the occasional less good.</p>
+            <div class="mt-6 rounded-3xl border border-line p-5 shadow-soft">
+              <div class="flex items-center gap-4">
+                <span class="font-display font-extrabold text-4xl text-ink">4.9</span>
+                <div>
+                  <div class="flex items-center gap-0.5 text-amber-400">
+                    <i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i>
+                  </div>
+                  <p class="text-xs text-ink-400 mt-1">Based on 12,418 reviews</p>
+                </div>
+              </div>
+              <div class="mt-4 space-y-2 text-xs">
+                <div class="flex items-center gap-3"><span class="w-8 text-ink-500">5 ★</span><div class="flex-1 h-2 rounded-full bg-canvas overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:89%"></div></div><span class="w-8 text-right text-ink-400">89%</span></div>
+                <div class="flex items-center gap-3"><span class="w-8 text-ink-500">4 ★</span><div class="flex-1 h-2 rounded-full bg-canvas overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:8%"></div></div><span class="w-8 text-right text-ink-400">8%</span></div>
+                <div class="flex items-center gap-3"><span class="w-8 text-ink-500">3 ★</span><div class="flex-1 h-2 rounded-full bg-canvas overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:2%"></div></div><span class="w-8 text-right text-ink-400">2%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid sm:grid-cols-2 gap-5">
+            <article class="reveal rounded-3xl border border-line p-6 shadow-soft bg-white">
+              <div class="flex items-center gap-1 text-amber-400"><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i></div>
+              <p class="mt-4 text-ink-700 leading-relaxed">“Picked up in under five minutes. The car was spotless and exactly as pictured — no upsell at the counter. The total I paid matched the booking page to the cent.”</p>
+              <div class="mt-5 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 text-white text-xs font-bold grid place-items-center">HL</span>
+                <div><p class="text-sm font-bold">Hannah L.</p><p class="text-xs text-ink-400">Rented a Tesla Model 3 · 2 days ago</p></div>
+              </div>
+            </article>
+            <article class="reveal rounded-3xl border border-line p-6 shadow-soft bg-white" style="transition-delay:80ms">
+              <div class="flex items-center gap-1 text-amber-400"><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i></div>
+              <p class="mt-4 text-ink-700 leading-relaxed">“We booked a 7-seater for a family week. Free child seat, great rate, and support answered my questions at 11pm. Returning at the airport was effortless.”</p>
+              <div class="mt-5 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 text-white text-xs font-bold grid place-items-center">MT</span>
+                <div><p class="text-sm font-bold">Marcus T.</p><p class="text-xs text-ink-400">Rented a Ford Explorer · 1 week ago</p></div>
+              </div>
+            </article>
+            <article class="reveal rounded-3xl border border-line p-6 shadow-soft bg-white">
+              <div class="flex items-center gap-1 text-amber-400"><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i></div>
+              <p class="mt-4 text-ink-700 leading-relaxed">“Rented a 911 for our anniversary. It was immaculate, the deposit was released the same day we dropped it off, and the whole process took five minutes.”</p>
+              <div class="mt-5 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white text-xs font-bold grid place-items-center">PS</span>
+                <div><p class="text-sm font-bold">Priya S.</p><p class="text-xs text-ink-400">Rented a Porsche 911 · 2 weeks ago</p></div>
+              </div>
+            </article>
+            <article class="reveal rounded-3xl border border-line p-6 shadow-soft bg-white" style="transition-delay:80ms">
+              <div class="flex items-center gap-1 text-amber-400"><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i><i data-icon="star" class="w-4 h-4 fill-amber-400"></i></div>
+              <p class="mt-4 text-ink-700 leading-relaxed">“Unlimited mileage and a full tank meant zero stress on a 1,200-mile road trip. I'll never go back to the big-name rental desks.”</p>
+              <div class="mt-5 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-pink-500 text-white text-xs font-bold grid place-items-center">DK</span>
+                <div><p class="text-sm font-bold">Daniel K.</p><p class="text-xs text-ink-400">Rented a BMW 5 Series · 3 weeks ago</p></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="scroll-mt-20 py-16 lg:py-24 bg-canvas">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="h2 mt-2">Questions, answered</h2>
+          <p class="mt-3 text-ink-500">Still curious? Our support team replies in under two minutes, day or night.</p>
+        </div>
+
+        <div class="mt-10 space-y-3">
+          <div class="rounded-2xl bg-white border border-line px-5 sm:px-6">
+            <button type="button" class="w-full py-5 flex items-center justify-between gap-4 text-left" data-acc aria-expanded="true">
+              <span class="font-display font-bold text-base text-ink">What documents do I need to rent a car?</span>
+              <span class="acc-icon w-8 h-8 rounded-full bg-canvas grid place-items-center text-ink-500 transition-transform rotate-45"><i data-icon="plus" class="w-4 h-4"></i></span>
+            </button>
+            <div class="acc-panel is-open"><div><p class="pb-5 text-sm text-ink-500 leading-relaxed">A valid driver's licence held for at least 12 months, a passport or national ID, and a credit or debit card in the main driver's name. International drivers may need an International Driving Permit — we'll flag it at booking.</p></div></div>
+          </div>
+          <div class="rounded-2xl bg-white border border-line px-5 sm:px-6">
+            <button type="button" class="w-full py-5 flex items-center justify-between gap-4 text-left" data-acc aria-expanded="false">
+              <span class="font-display font-bold text-base text-ink">Can I cancel or change my booking?</span>
+              <span class="acc-icon w-8 h-8 rounded-full bg-canvas grid place-items-center text-ink-500 transition-transform"><i data-icon="plus" class="w-4 h-4"></i></span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-5 text-sm text-ink-500 leading-relaxed">Yes. Cancellation is free up to 24 hours before pick-up, and you can change dates, times or location from “My trips” at no charge. Within 24 hours, a one-day fee applies.</p></div></div>
+          </div>
+          <div class="rounded-2xl bg-white border border-line px-5 sm:px-6">
+            <button type="button" class="w-full py-5 flex items-center justify-between gap-4 text-left" data-acc aria-expanded="false">
+              <span class="font-display font-bold text-base text-ink">Is insurance included in the price?</span>
+              <span class="acc-icon w-8 h-8 rounded-full bg-canvas grid place-items-center text-ink-500 transition-transform"><i data-icon="plus" class="w-4 h-4"></i></span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-5 text-sm text-ink-500 leading-relaxed">Every rental includes collision damage waiver, theft protection and roadside assistance. You can upgrade to Full Coverage during booking for zero deductible, plus tyre and glass protection.</p></div></div>
+          </div>
+          <div class="rounded-2xl bg-white border border-line px-5 sm:px-6">
+            <button type="button" class="w-full py-5 flex items-center justify-between gap-4 text-left" data-acc aria-expanded="false">
+              <span class="font-display font-bold text-base text-ink">Is there a mileage limit?</span>
+              <span class="acc-icon w-8 h-8 rounded-full bg-canvas grid place-items-center text-ink-500 transition-transform"><i data-icon="plus" class="w-4 h-4"></i></span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-5 text-sm text-ink-500 leading-relaxed">Most vehicles come with unlimited mileage. Sports and exotic models include 150–250 miles per day; extra miles are billed at the rate shown on the vehicle page.</p></div></div>
+          </div>
+          <div class="rounded-2xl bg-white border border-line px-5 sm:px-6">
+            <button type="button" class="w-full py-5 flex items-center justify-between gap-4 text-left" data-acc aria-expanded="false">
+              <span class="font-display font-bold text-base text-ink">Can I return the car at a different location?</span>
+              <span class="acc-icon w-8 h-8 rounded-full bg-canvas grid place-items-center text-ink-500 transition-transform"><i data-icon="plus" class="w-4 h-4"></i></span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-5 text-sm text-ink-500 leading-relaxed">Absolutely. Toggle “Return to a different location” in the search bar and choose your drop-off point. One-way rentals between any Drivo hub are free within the same city.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="py-14 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative overflow-hidden rounded-4xl bg-gradient-to-br from-brand-600 via-brand-600 to-indigo-700 text-white p-8 sm:p-12 lg:p-16 text-center">
+          <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-white/10 blur-3xl"></div>
+          <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-amber-300/20 blur-3xl"></div>
+          <div class="relative max-w-2xl mx-auto">
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">Ready for the open road?</h2>
+            <p class="mt-4 text-white/80 text-base sm:text-lg">Lock in your car in under two minutes. Free cancellation, no deposit and instant confirmation on every booking.</p>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a href="#fleet" class="btn btn-white btn-lg">Browse the fleet <i data-icon="arrowRight" class="w-4 h-4"></i></a>
+              <a href="tel:+18005550199" class="btn btn-lg border-white/30 text-white hover:bg-white/10"><i data-icon="phone" class="w-4 h-4"></i> +1 (800) 555-0199</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-ink text-white pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="lg:col-span-4">
+          <a href="#hero" class="flex items-center gap-2.5">
+            <svg class="w-9 h-9" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2F52F0"/><path d="M9 22 14 10h4l-5 12H9Z" fill="#fff"/><path d="M16.5 22 21.5 10H24l-5 12h-2.5Z" fill="#fff" fill-opacity=".7"/></svg>
+            <span class="font-display font-extrabold text-xl">Drivo</span>
+          </a>
+          <p class="mt-4 text-sm text-white/60 leading-relaxed max-w-sm">Modern car rental for people who'd rather be driving. Honest prices, spotless cars and support that actually answers.</p>
+          <form id="newsletterForm" class="mt-6 flex gap-2 max-w-sm" novalidate>
+            <label class="sr-only" for="newsletterEmail">Email address</label>
+            <input id="newsletterEmail" type="email" placeholder="Get deals by email" class="flex-1 min-w-0 rounded-xl bg-white/8 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 outline-none focus:border-brand-500" />
+            <button type="submit" class="btn btn-primary">Join</button>
+          </form>
+          <p class="mt-2 text-[11px] text-white/40">Weekly offers. Unsubscribe anytime.</p>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-white/40">Company</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+            <li><a href="#why" class="hover:text-white transition">About us</a></li>
+            <li><a href="#how" class="hover:text-white transition">How it works</a></li>
+            <li><a href="#reviews" class="hover:text-white transition">Reviews</a></li>
+            <li><a href="#faq" class="hover:text-white transition">Careers</a></li>
+            <li><a href="#faq" class="hover:text-white transition">Press</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-white/40">Rentals</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+            <li><a href="#fleet" data-apply="all" class="hover:text-white transition">All vehicles</a></li>
+            <li><a href="#fleet" data-apply="Electric" class="hover:text-white transition">Electric cars</a></li>
+            <li><a href="#fleet" data-apply="SUV" class="hover:text-white transition">SUVs</a></li>
+            <li><a href="#fleet" data-apply="Sports" class="hover:text-white transition">Sports cars</a></li>
+            <li><a href="#fleet" data-apply="Luxury" class="hover:text-white transition">Luxury</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-white/40">Support</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+            <li><a href="#faq" class="hover:text-white transition">Help centre</a></li>
+            <li><a href="#faq" class="hover:text-white transition">Insurance &amp; coverage</a></li>
+            <li><a href="#faq" class="hover:text-white transition">Cancellation policy</a></li>
+            <li><a href="#faq" class="hover:text-white transition">Terms &amp; privacy</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-white/40">Contact</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+            <li class="flex items-start gap-2"><i data-icon="phone" class="w-4 h-4 mt-0.5 text-brand-200 shrink-0"></i> +1 (800) 555-0199</li>
+            <li class="flex items-start gap-2"><i data-icon="mail" class="w-4 h-4 mt-0.5 text-brand-200 shrink-0"></i> hello@drivo.example</li>
+            <li class="flex items-start gap-2"><i data-icon="mapPin" class="w-4 h-4 mt-0.5 text-brand-200 shrink-0"></i> 350 W 42nd St, New York, NY</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45">
+        <p>© 2025 Drivo Inc. All rights reserved. A fictional brand for demonstration.</p>
+        <div class="flex items-center gap-4">
+          <a href="#faq" class="hover:text-white transition">Privacy</a>
+          <a href="#faq" class="hover:text-white transition">Terms</a>
+          <a href="#faq" class="hover:text-white transition">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= VEHICLE DETAILS MODAL ================= -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Vehicle details">
+    <div class="absolute inset-0 bg-ink/60 backdrop-blur-sm" data-close></div>
+    <div id="detailScroll" class="absolute inset-0 overflow-y-auto">
+      <div class="min-h-full flex justify-center p-0 sm:p-4 lg:p-8">
+        <div id="detailPanel" class="relative w-full max-w-6xl bg-white sm:rounded-3xl shadow-2xl"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MY TRIPS DRAWER ================= -->
+  <div id="tripsDrawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="My trips">
+    <div class="absolute inset-0 bg-ink/55 backdrop-blur-sm" data-close></div>
+    <aside class="absolute right-0 inset-y-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-line flex items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display font-bold text-lg text-ink">My trips</h2>
+          <p class="text-xs text-ink-400">Manage, change or cancel your bookings</p>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><i data-icon="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="tripsList" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-4 border-t border-line bg-canvas">
+        <a href="#fleet" class="btn btn-primary w-full" data-close>Book another car</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= SIGN IN MODAL ================= -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Sign in">
+    <div class="absolute inset-0 bg-ink/60 backdrop-blur-sm" data-close></div>
+    <div class="absolute inset-0 overflow-y-auto flex items-center justify-center p-4">
+      <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 sm:p-8">
+        <button type="button" class="icon-btn absolute right-4 top-4" data-close aria-label="Close"><i data-icon="x" class="w-4 h-4"></i></button>
+        <div class="w-11 h-11 rounded-2xl bg-brand-600 text-white grid place-items-center"><i data-icon="user" class="w-5 h-5"></i></div>
+        <h2 class="mt-4 font-display font-extrabold text-2xl text-ink">Welcome back</h2>
+        <p class="mt-1 text-sm text-ink-500">Sign in to manage your trips and saved cars.</p>
+        <form id="authForm" class="mt-6 space-y-4" novalidate>
+          <div>
+            <label class="block text-xs font-semibold text-ink-500 mb-1.5" for="authEmail">Email</label>
+            <input id="authEmail" type="email" class="input" placeholder="alex@example.com" autocomplete="email" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink-500 mb-1.5" for="authPass">Password</label>
+            <input id="authPass" type="password" class="input" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <p id="authError" class="hidden text-xs font-medium text-rose-600">Please enter a valid email and a password of 4+ characters.</p>
+          <button type="submit" class="btn btn-primary btn-lg w-full">Sign in</button>
+        </form>
+        <p class="mt-4 text-center text-xs text-ink-400">Demo mode — any email and password will work.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         ICONS
+      ===================================================================== */
+      const ICONS = {
+        check: '<path d="M20 6 9 17l-5-5"/>',
+        x: '<path d="M18 6 6 18M6 6l12 12"/>',
+        chevronDown: '<path d="m6 9 6 6 6-6"/>',
+        chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+        chevronRight: '<path d="m9 18 6-6-6-6"/>',
+        arrowRight: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+        arrowUpRight: '<path d="M7 17 17 7M7 7h10v10"/>',
+        search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+        mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+        calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+        clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+        users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+        cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+        fuel: '<line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>',
+        zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+        gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+        star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+        heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+        car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+        truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+        leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+        award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+        shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+        shieldCheck: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+        headphones: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+        phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
+        mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+        menu: '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+        sliders: '<line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/>',
+        grid: '<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>',
+        list: '<line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>',
+        plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+        building: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+        navigation: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>',
+        luggage: '<rect x="6" y="7" width="12" height="14" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><path d="M6 12h12"/>',
+        door: '<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>',
+        timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
+        route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+        circleCheck: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+        copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+        share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+        creditCard: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+        lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+        key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+        user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+        play: '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>',
+        sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+        map: '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/>',
+        wifi: '<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>',
+        plus: '<path d="M5 12h14M12 5v14"/>',
+        logOut: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+        baby: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+        refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+        tag: '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+        snowflake: '<line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>',
+        bluetooth: '<path d="m7 7 10 10-5 5V2l5 5L7 17"/>',
+        usb: '<circle cx="10" cy="7" r="1"/><circle cx="4" cy="20" r="1"/><path d="M4.7 19.3 19 5"/><path d="m21 3-3 1 2 2Z"/><path d="M9.26 7.68 5 12l2 5"/><path d="m10 14 5 2 3-4"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+        dot: '<circle cx="12" cy="12" r="8"/>',
+        speed: '<path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12 17 7"/><path d="M22 2 12 12"/>'
+      };
+      const I = (name, cls = 'w-4 h-4') =>
+        `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+
+      /* =====================================================================
+         DATA
+      ===================================================================== */
+      const photo = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+      const LOCATIONS = [
+        { id: 'jfk', name: 'New York — JFK Airport', sub: 'Terminal 4, Arrivals level', tag: 'Airport' },
+        { id: 'manhattan', name: 'Manhattan — Midtown', sub: '350 W 42nd St', tag: 'City' },
+        { id: 'brooklyn', name: 'Brooklyn — Williamsburg', sub: ' Bedford Ave & N 7th St', tag: 'City' },
+        { id: 'lax', name: 'Los Angeles — LAX Airport', sub: '9020 Airport Blvd', tag: 'Airport' },
+        { id: 'miami', name: 'Miami — South Beach', sub: '1100 Collins Ave', tag: 'City' },
+        { id: 'sfo', name: 'San Francisco — SFO Airport', sub: '780 McDonnell Rd', tag: 'Airport' }
+      ];
+      const LOC_BY_ID = Object.fromEntries(LOCATIONS.map((l) => [l.id, l]));
+
+      const CARS = [
+        {
+          id: 'porsche-911', name: 'Porsche 911 Carrera S', brand: 'Porsche', year: 2024, category: 'Sports',
+          price: 289, rating: 4.9, reviews: 318, seats: 2, doors: 2, transmission: 'Automatic', fuel: 'Petrol',
+          power: '443 hp', topSpeed: '191 mph', accel: '3.5 s', luggage: 2, mileage: '250 mi/day', color: 'Jet Black',
+          badge: 'Popular', img: 'photo-1503376780353-7e6692767b70',
+          features: ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Leather seats', 'Heated seats', 'Cruise control', 'USB charger'],
+          locations: ['jfk', 'manhattan', 'lax', 'miami'],
+          description: 'Few cars blend everyday usability with supercar pace like the 911 Carrera S. Its twin-turbo flat-six delivers 443 hp, while the rear-engine layout and razor-sharp steering make every corner feel alive. Ideal for a weekend escape or a memorable arrival.',
+          deposit: 1500, minAge: 25
+        },
+        {
+          id: 'tesla-3', name: 'Tesla Model 3 Long Range', brand: 'Tesla', year: 2024, category: 'Electric',
+          price: 119, rating: 4.8, reviews: 512, seats: 5, doors: 4, transmission: 'Automatic', fuel: 'Electric',
+          power: '346 hp', topSpeed: '145 mph', accel: '4.2 s', luggage: 3, mileage: '358 mi range', color: 'Red Multi-Coat',
+          badge: 'Best value', img: 'photo-1560958089-b8a1929cea89',
+          features: ['Air conditioning', 'Bluetooth', 'Navigation', 'Heated seats', 'Sunroof', 'Cruise control', 'USB charger'],
+          locations: ['jfk', 'manhattan', 'brooklyn', 'lax', 'miami', 'sfo'],
+          description: 'Whisper-quiet, effortlessly quick and cheap to run. The Model 3 Long Range covers 358 miles on a charge, with free Supercharging at every Drivo hub. Autopilot makes highway traffic a breeze and the glass roof fills the cabin with light.',
+          deposit: 500, minAge: 21
+        },
+        {
+          id: 'bmw-m3', name: 'BMW M3 Competition', brand: 'BMW', year: 2024, category: 'Sports',
+          price: 239, rating: 4.8, reviews: 201, seats: 5, doors: 4, transmission: 'Automatic', fuel: 'Petrol',
+          power: '503 hp', topSpeed: '180 mph', accel: '3.4 s', luggage: 3, mileage: '250 mi/day', color: 'Skyscraper Grey',
+          badge: null, img: 'photo-1580273916550-e323be2ae537',
+          features: ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Leather seats', 'Heated seats', 'Sunroof', 'Cruise control', 'USB charger'],
+          locations: ['jfk', 'manhattan', 'miami', 'sfo'],
+          description: 'A four-door supercar in disguise. The M3 Competition pairs a 503 hp twin-turbo six with a finely judged chassis and a surprisingly practical cabin. Switch from Comfort to Sport Plus and it turns every on-ramp into an event.',
+          deposit: 1200, minAge: 25
+        },
+        {
+          id: 'mercedes-c', name: 'Mercedes-Benz C-Class', brand: 'Mercedes-Benz', year: 2024, category: 'Luxury',
+          price: 139, rating: 4.7, reviews: 276, seats: 5, doors: 4, transmission: 'Automatic', fuel: 'Petrol',
+          power: '255 hp', topSpeed: '155 mph', accel: '6.0 s', luggage: 3, mileage: 'Unlimited', color: 'Silver',
+          badge: null, img: 'photo-1549399542-7e3f8b79c341',
+          features: ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Leather seats', 'Heated seats', 'Sunroof', 'Cruise control', 'USB charger'],
+          locations: ['jfk', 'manhattan', 'brooklyn', 'lax', 'miami'],
+          description: 'The C-Class is the quiet, polished choice for business trips and city breaks. Ambient lighting, a portrait-style touchscreen and plush seats make every mile feel first class, while the mild-hybrid engine keeps fuel bills sensible.',
+          deposit: 800, minAge: 21
+        },
+        {
+          id: 'mercedes-gle', name: 'Mercedes-Benz GLE 450', brand: 'Mercedes-Benz', year: 2024, category: 'SUV',
+          price: 189, rating: 4.8, reviews: 164, seats: 5, doors: 5, transmission: 'Automatic', fuel: 'Petrol',
+          power: '362 hp', topSpeed: '155 mph', accel: '5.5 s', luggage: 5, mileage: 'Unlimited', color: 'Polar White',
+          badge: null, img: 'photo-1533473359331-0135ef1b58bf',
+          features: ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Leather seats', 'Heated seats', 'Sunroof', 'Cruise control', 'USB charger', 'All-wheel drive'],
+          locations: ['manhattan', 'lax', 'miami', 'sfo'],
+          description: 'A commanding view, a cavernous boot and the ride quality of a limousine. The GLE 450 combines all-wheel-drive confidence with a silky inline-six, making it our favourite all-rounder for long family journeys and mountain passes alike.',
+          deposit: 1000, minAge: 23
+        },
+        {
+          id: 'audi-rs7', name: 'Audi RS7 Sportback', brand: 'Audi', year: 2024, category: 'Sedan',
+          price: 215, rating: 4.8, reviews: 142, seats: 5, doors: 4, transmission: 'Automatic', fuel: 'Petrol',
+          power: '621 hp', topSpeed: '190 mph', accel: '3.5 s', luggage: 4, mileage: '250 mi/day', color: 'Nardo Grey',
+          badge: null, img: 'photo-1606664515524-ed2f786a0bd6',
+          features: ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Leather seats', 'Heated seats', 'Sunroof', 'Cruise control', 'USB charger', 'All-wheel drive'],
+          locations: ['jfk', 'manhattan', 'sfo', 'miami'],
+          description: 'A sleek four-door coupe with a twin-turbo V8 and quattro all-wheel drive. The RS7 is devastatingly fast in a straight line yet docile in traffic, with a liftback boot that swallows a weekend’s luggage for four.',
+          deposit: 1500, minAge: 25
+        },
+        {
+          id: 'corolla', name: 'Toyota Corolla Hybrid', brand: 'Toyota', year: 2024, category: 'Economy',
+          price: 49, rating: 4.5, reviews: 640, seats: 5, doors: 4, transmission: 'Automatic', fuel: 'Hybrid',
+          power: '138 hp', topSpeed: '112 mph', accel: '9.1 s', luggage: 3, mileage: 'Unlimited', color: 'Silver',
+          badge: 'Economy', img: 'photo-1590362891991-f776e747a588',
+          features: ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Cruise control', 'USB charger'],
+          locations: ['jfk', 'manhattan', 'brooklyn', 'lax', 'miami', 'sfo'],
+          description: 'Our most-booked car for a reason. The Corolla Hybrid returns over 50 mpg, comes with adaptive cruise control and lane assist as standard, and fits five adults without complaint. Cheap to run, easy to park, impossible to fault.',
+          deposit: 300, minAge: 21
+        },
+        {
+          id: 'bmw-5', name: 'BMW 5 Series', brand: 'BMW', year: 2024, category: 'Sedan',
+          price: 149, rating: 4.7, reviews: 229, seats: 5, doors: 4, transmission: 'Automatic', fuel: 'Petrol',
+          power: '255 hp', topSpeed: '155 mph', accel: '6.0 s', luggage: 4, mileage: 'Unlimited', color: 'Alpine White',
+          badge: null, img: 'photo-1555215695-3004980ad54e',
+          features: ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Leather seats', 'Heated seats', 'Sunroof', 'Cruise control', 'USB charger', 'All-wheel drive'],
+          locations: ['jfk', 'manhattan', 'brooklyn', 'lax', 'sfo'],
+          description: 'The executive saloon that still loves to drive. The latest 5 Series adds a curved digital cockpit and a whisper-quiet cabin to its traditional strengths: a supple ride, strong engines and all-wheel-drive security in poor weather.',
+          deposit: 800, minAge: 23
+        },
+        {
+          id: 'mustang', name: 'Ford Mustang GT', brand: 'Ford', year: 2023, category: 'Sports',
+          price: 159, rating: 4.7, reviews: 412, seats: 4, doors: 2, transmission: 'Manual', fuel: 'Petrol',
+          power: '450 hp', topSpeed: '163 mph', accel: '4.3 s', luggage: 2, mileage: '250 mi/day', color: 'Shadow Black',
+          badge: null, img: 'photo-1494976388531-d1058494cdd8',
+          features: ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Heated seats', 'Cruise control', 'USB charger'],
+          locations: ['miami', 'lax', 'jfk', 'sfo'],
+          description: 'A naturally aspirated V8, a six-speed manual and the best soundtrack in the fleet. The Mustang GT is pure American muscle with a surprisingly usable boot and rear seats. Pick one up in Miami and take the coast road north.',
+          deposit: 1000, minAge: 25
+        },
+        {
+          id: 'golf', name: 'Volkswagen Golf 8', brand: 'Volkswagen', year: 2023, category: 'Economy',
+          price: 58, rating: 4.5, reviews: 358, seats: 5, doors: 4, transmission: 'Manual', fuel: 'Petrol',
+          power: '113 hp', topSpeed: '130 mph', accel: '9.5 s', luggage: 3, mileage: 'Unlimited', color: 'Atlantic Blue',
+          badge: null, img: 'photo-1541899481282-d53bffe3c35d',
+          features: ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Cruise control', 'USB charger'],
+          locations: ['brooklyn', 'manhattan', 'sfo', 'jfk'],
+          description: 'The benchmark hatchback. Precise, economical and surprisingly refined on the highway, the Golf 8 is the easy choice for city errands, weekend escapes and everything in between. Digital dials and wireless CarPlay come as standard.',
+          deposit: 300, minAge: 21
+        },
+        {
+          id: 'explorer', name: 'Ford Explorer AWD', brand: 'Ford', year: 2024, category: 'SUV',
+          price: 92, rating: 4.6, reviews: 147, seats: 7, doors: 5, transmission: 'Automatic', fuel: 'Petrol',
+          power: '300 hp', topSpeed: '143 mph', accel: '5.9 s', luggage: 5, mileage: 'Unlimited', color: 'Oxford White',
+          badge: 'Family', img: 'photo-1519641471654-76ce0107ad1b',
+          features: ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Heated seats', 'Cruise control', 'USB charger', 'All-wheel drive'],
+          locations: ['jfk', 'brooklyn', 'lax', 'miami', 'sfo'],
+          description: 'Seven proper seats, all-wheel drive and enough boot space for a family holiday. The Explorer comes with ISOFIX points on every row, tri-zone climate control and a suite of driver aids that take the stress out of long distances.',
+          deposit: 500, minAge: 23
+        },
+        {
+          id: 'ferrari-488', name: 'Ferrari 488 GTB', brand: 'Ferrari', year: 2023, category: 'Sports',
+          price: 699, rating: 5.0, reviews: 42, seats: 2, doors: 2, transmission: 'Automatic', fuel: 'Petrol',
+          power: '661 hp', topSpeed: '205 mph', accel: '3.0 s', luggage: 1, mileage: '150 mi/day', color: 'Rosso Corsa',
+          badge: 'Exotic', img: 'photo-1583121274602-3e2820c69888',
+          features: ['Air conditioning', 'Bluetooth', 'Navigation', 'Leather seats', 'USB charger'],
+          locations: ['miami', 'lax', 'manhattan'],
+          description: 'A mid-engined masterpiece. The 488 GTB’s twin-turbo V8 revs to 8,000 rpm and catapults you to 60 mph in three seconds flat. Delivered detailed, fuelled and ready — with a full briefing from our specialist before you take the keys.',
+          deposit: 5000, minAge: 28
+        }
+      ].map((c) => ({ ...c, image: photo(c.img, 900), imageBig: photo(c.img, 1600) }));
+
+      const CATEGORIES = ['Economy', 'Sedan', 'SUV', 'Sports', 'Luxury', 'Electric'];
+      const CATEGORY_ICON = { all: 'car', Economy: 'leaf', Sedan: 'car', SUV: 'truck', Sports: 'gauge', Luxury: 'award', Electric: 'zap' };
+      const FEATURES = ['Air conditioning', 'Apple CarPlay', 'Bluetooth', 'Navigation', 'Leather seats', 'Heated seats', 'Sunroof', 'Cruise control', 'USB charger', 'All-wheel drive'];
+
+      const ADDONS = [
+        { id: 'insurance', name: 'Full Coverage', desc: 'Zero deductible · tyres & glass', price: 18, perDay: true, icon: 'shieldCheck' },
+        { id: 'child', name: 'Child seat', desc: 'ISOFIX seat, ages 1–4', price: 9, perDay: true, icon: 'baby' },
+        { id: 'wifi', name: 'Portable Wi-Fi & GPS', desc: 'Unlimited data, up to 5 devices', price: 7, perDay: true, icon: 'wifi' },
+        { id: 'driver', name: 'Additional driver', desc: 'One extra named driver', price: 35, perDay: false, icon: 'user' }
+      ];
+
+      const PROMOS = {
+        DRIVO10: { type: 'percent', value: 10, label: '10% off your rental' },
+        EV15: { type: 'percent', value: 15, label: '15% off electric cars', category: 'Electric' },
+        WEEKEND: { type: 'flat', value: 40, label: '$40 off' }
+      };
+
+      const REVIEWS = [
+        { name: 'Hannah L.', initials: 'HL', grad: 'from-brand-500 to-indigo-600', rating: 5, date: '2 days ago', text: 'Picked up in under five minutes. The car was spotless and exactly as pictured — no upsell at the counter.' },
+        { name: 'Marcus T.', initials: 'MT', grad: 'from-emerald-500 to-teal-500', rating: 5, date: '1 week ago', text: 'Transparent pricing. The total on the site was the total I paid, and returning it at a different location was effortless.' },
+        { name: 'Priya S.', initials: 'PS', grad: 'from-amber-400 to-orange-500', rating: 5, date: '2 weeks ago', text: 'We booked for a family week. Free child seat, great rate, and the team answered my questions at 11pm.' },
+        { name: 'Daniel K.', initials: 'DK', grad: 'from-rose-500 to-pink-500', rating: 4, date: '3 weeks ago', text: 'Smooth booking and a great drive. The deposit was released the same day I dropped the car off.' },
+        { name: 'Sofia R.', initials: 'SR', grad: 'from-sky-500 to-blue-600', rating: 5, date: 'Last month', text: 'Everything was handled by email and the car was ready when I arrived. Easiest rental I have ever had.' },
+        { name: 'Omar B.', initials: 'OB', grad: 'from-violet-500 to-purple-600', rating: 5, date: 'Last month', text: 'Rented for a weekend road trip. Unlimited mileage and a full tank meant zero stress. Will use again.' }
+      ];
+
+      const BRANDS = ['Porsche', 'BMW', 'Mercedes-Benz', 'Audi', 'Tesla', 'Toyota', 'Ford', 'Volkswagen', 'Ferrari', 'Jeep', 'Lamborghini', 'Hyundai'];
+      const HERO_IDS = ['porsche-911', 'ferrari-488', 'tesla-3'];
+      const GALLERY_VIEWS = [
+        { pos: '50% 50%', scale: 1, label: 'Exterior' },
+        { pos: '12% 62%', scale: 1.55, label: 'Front detail' },
+        { pos: '88% 58%', scale: 1.55, label: 'Rear detail' },
+        { pos: '50% 38%', scale: 1.8, label: 'Close-up' }
+      ];
+
+      const TIMES = [];
+      for (let h = 6; h <= 23; h++) {
+        TIMES.push(`${String(h).padStart(2, '0')}:00`);
+        if (h < 23) TIMES.push(`${String(h).padStart(2, '0')}:30`);
+      }
+
+      const CURRENCIES = {
+        USD: { symbol: '$', rate: 1 },
+        EUR: { symbol: '€', rate: 0.92 },
+        GBP: { symbol: '£', rate: 0.79 }
+      };
+
+      /* =====================================================================
+         STATE & HELPERS
+      ===================================================================== */
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      const store = {
+        get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+      };
+
+      const pad = (n) => String(n).padStart(2, '0');
+      const toDateStr = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const addDays = (str, n) => { const d = new Date(str + 'T00:00:00'); d.setDate(d.getDate() + n); return toDateStr(d); };
+      const fmtDate = (str) => new Date(str + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const todayStr = toDateStr(new Date());
+
+      const defaultFilters = () => ({ q: '', category: 'all', maxPrice: 800, transmission: [], fuel: [], seats: 0, features: [], savedOnly: false, location: 'all' });
+
+      const state = {
+        currency: store.get('drivo_currency', 'USD'),
+        mode: 'daily',
+        search: { pickup: 'jfk', dropoff: 'jfk', pickupDate: addDays(todayStr, 1), pickupTime: '10:00', dropoffDate: addDays(todayStr, 4), dropoffTime: '10:00' },
+        filters: defaultFilters(),
+        sort: 'recommended',
+        view: 'grid',
+        saved: new Set(store.get('drivo_saved', [])),
+        bookings: store.get('drivo_bookings', []),
+        user: store.get('drivo_user', null),
+        activeCar: null,
+        booking: { location: 'jfk', addons: {}, promo: '', step: 1 }
+      };
+      if (!CURRENCIES[state.currency]) state.currency = 'USD';
+
+      let ddPickup = null;
+      let ddDropoff = null;
+
+      function money(usd) {
+        const c = CURRENCIES[state.currency];
+        return c.symbol + Math.round(usd * c.rate).toLocaleString('en-US');
+      }
+
+      function hoursBetween() {
+        const s = state.search;
+        const a = new Date(`${s.pickupDate}T${s.pickupTime || '10:00'}:00`);
+        const b = new Date(`${s.dropoffDate}T${s.dropoffTime || '10:00'}:00`);
+        const h = (b - a) / 36e5;
+        return Number.isFinite(h) ? h : 24;
+      }
+      function units() {
+        const h = hoursBetween();
+        return state.mode === 'hourly' ? Math.max(2, Math.ceil(h)) : Math.max(1, Math.ceil(h / 24));
+      }
+      function unitWord(n) {
+        const w = state.mode === 'hourly' ? 'hour' : 'day';
+        return n === 1 ? w : w + 's';
+      }
+      function unitPriceFor(car) {
+        return state.mode === 'hourly' ? Math.round(car.price * 0.2) : car.price;
+      }
+
+      function quote(car) {
+        const b = state.booking;
+        const hourly = state.mode === 'hourly';
+        const u = units();
+        const unitPrice = unitPriceFor(car);
+        const base = unitPrice * u;
+        const lines = [];
+        let addonsTotal = 0;
+        ADDONS.forEach((a) => {
+          if (!b.addons[a.id]) return;
+          const cost = a.perDay ? (hourly ? Math.ceil(a.price * 0.25) * u : a.price * u) : a.price;
+          addonsTotal += cost;
+          lines.push({ label: a.name, cost });
+        });
+        const subtotal = base + addonsTotal;
+        const promo = PROMOS[b.promo];
+        let discount = 0;
+        if (promo && (!promo.category || promo.category === car.category)) {
+          discount = promo.type === 'percent' ? Math.round((subtotal * promo.value) / 100) : Math.min(promo.value, subtotal);
+        }
+        const taxable = subtotal - discount;
+        const taxes = Math.round(taxable * 0.12);
+        return { hourly, units: u, unitLabel: unitWord(u), unitPrice, base, lines, addonsTotal, discount, promo, taxes, total: taxable + taxes };
+      }
+
+      /* =====================================================================
+         TOASTS / CLIPBOARD
+      ===================================================================== */
+      function toast(msg, icon = 'circleCheck') {
+        const box = $('#toasts');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<span class="toast-icon">${I(icon, 'w-3.5 h-3.5')}</span><span>${esc(msg)}</span>`;
+        box.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
+        setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 320); }, 3200);
+      }
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('Copied to clipboard', 'copy'); } catch (e) { toast('Copy failed', 'info'); }
+        ta.remove();
+      }
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard', 'copy')).catch(() => fallbackCopy(text));
+        } else fallbackCopy(text);
+      }
+
+      /* =====================================================================
+         CUSTOM DROPDOWN (locations)
+      ===================================================================== */
+      function setupDropdown(root, { items, value, label, onChange }) {
+        root.innerHTML = `
+          <button type="button" class="field w-full text-left" aria-haspopup="listbox" aria-expanded="false">
+            <span class="f-icon">${I(root.dataset.icon || 'mapPin', 'w-4 h-4')}</span>
+            <span class="min-w-0 flex-1">
+              <span class="f-label block">${label}</span>
+              <span class="dd-value block truncate text-sm font-semibold text-ink"></span>
+            </span>
+            <span class="text-ink-400 shrink-0">${I('chevronDown', 'w-4 h-4')}</span>
+          </button>
+          <div class="dd-menu hidden absolute left-0 right-0 top-[calc(100%+8px)] z-40 bg-white rounded-2xl border border-line shadow-card p-2">
+            <div class="relative mb-1.5">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400">${I('search', 'w-4 h-4')}</span>
+              <input type="text" placeholder="City, airport or street" class="w-full rounded-xl border border-line bg-canvas pl-9 pr-3 py-2 text-sm outline-none focus:border-brand-600 focus:bg-white" aria-label="Search locations" />
+            </div>
+            <ul class="max-h-60 overflow-y-auto" role="listbox"></ul>
+          </div>`;
+        const btn = root.querySelector('button');
+        const menu = root.querySelector('.dd-menu');
+        const list = root.querySelector('ul');
+        const search = root.querySelector('input');
+        const valueEl = root.querySelector('.dd-value');
+        let current = value;
+
+        const render = (q = '') => {
+          const filtered = items.filter((i) => (i.name + ' ' + i.sub).toLowerCase().includes(q.toLowerCase()));
+          list.innerHTML = filtered.length
+            ? filtered.map((i) => `
+              <li>
+                <button type="button" role="option" aria-selected="${i.id === current}" data-id="${i.id}" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-canvas text-left transition ${i.id === current ? 'bg-brand-50/70' : ''}">
+                  <span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 grid place-items-center shrink-0">${I(i.tag === 'Airport' ? 'plane' : 'building', 'w-4 h-4')}</span>
+                  <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-ink truncate">${esc(i.name)}</span><span class="block text-xs text-ink-400 truncate">${esc(i.sub)}</span></span>
+                  ${i.id === current ? `<span class="text-brand-600">${I('check', 'w-4 h-4')}</span>` : `<span class="text-[10px] font-bold uppercase tracking-wide text-ink-300">${i.tag}</span>`}
+                </button>
+              </li>`).join('')
+            : `<li class="p-4 text-center text-sm text-ink-400">No locations found</li>`;
+        };
+        const setValue = (id) => {
+          current = id;
+          const item = items.find((i) => i.id === id);
+          valueEl.textContent = item ? item.name : 'Select location';
+        };
+        const open = () => { menu.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true'); search.value = ''; render(); setTimeout(() => search.focus(), 10); };
+        const close = () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); };
+
+        btn.addEventListener('click', (e) => { e.stopPropagation(); menu.classList.contains('hidden') ? open() : close(); });
+        search.addEventListener('input', () => render(search.value));
+        search.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+        list.addEventListener('click', (e) => {
+          const b = e.target.closest('button[data-id]');
+          if (!b) return;
+          setValue(b.dataset.id);
+          close();
+          onChange(b.dataset.id);
+        });
+        setValue(value);
+        return { set: setValue, close };
+      }
+
+      /* =====================================================================
+         HERO SLIDER
+      ===================================================================== */
+      let heroIdx = 0;
+      let heroTimer = null;
+
+      function renderHero() {
+        const cars = HERO_IDS.map((id) => CARS.find((c) => c.id === id));
+        $('#heroSlides').innerHTML = cars.map((car, i) => `
+          <div class="hero-slide absolute inset-0 transition-opacity duration-700 ${i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'}" data-slide="${i}">
+            <img src="${car.imageBig}" alt="${esc(car.name)}" ${i === 0 ? '' : 'loading="lazy"'} data-name="${esc(car.name)}" onerror="this.onerror=null;this.src=window.__fallback(this.dataset.name)" class="w-full h-full object-cover transition-transform duration-[6000ms] ease-out ${i === 0 ? 'scale-100' : 'scale-105'}" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent"></div>
+            <div class="absolute left-4 right-4 bottom-4 sm:left-7 sm:right-7 sm:bottom-7 flex items-end justify-between gap-4 text-white">
+              <div class="min-w-0">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/70">${car.category} · ${car.year}</span>
+                <h2 class="font-display text-xl sm:text-3xl font-extrabold mt-1 truncate">${esc(car.name)}</h2>
+                <p class="text-xs sm:text-sm text-white/75 mt-1">From <span class="text-white font-bold text-base sm:text-lg" data-usd="${car.price}">${money(car.price)}</span> / day</p>
+              </div>
+              <button type="button" data-book="${car.id}" class="btn btn-white shrink-0">Rent now ${I('arrowUpRight', 'w-4 h-4')}</button>
+            </div>
+          </div>`).join('');
+        $('#heroDots').innerHTML = cars.map((_, i) => `<button type="button" data-hero="${i}" aria-label="Show car ${i + 1}" class="h-1.5 rounded-full transition-all ${i === 0 ? 'w-6 bg-white' : 'w-1.5 bg-white/50'}"></button>`).join('');
+      }
+      function setHero(i) {
+        const slides = $$('.hero-slide');
+        if (!slides.length) return;
+        heroIdx = (i + slides.length) % slides.length;
+        slides.forEach((s, k) => {
+          const on = k === heroIdx;
+          s.classList.toggle('opacity-100', on);
+          s.classList.toggle('opacity-0', !on);
+          s.classList.toggle('pointer-events-none', !on);
+          const img = s.querySelector('img');
+          img.classList.toggle('scale-100', on);
+          img.classList.toggle('scale-105', !on);
+        });
+        $$('#heroDots button').forEach((d, k) => {
+          d.className = `h-1.5 rounded-full transition-all ${k === heroIdx ? 'w-6 bg-white' : 'w-1.5 bg-white/50'}`;
+        });
+      }
+      const startHero = () => { stopHero(); heroTimer = setInterval(() => setHero(heroIdx + 1), 5500); };
+      const stopHero = () => { if (heroTimer) clearInterval(heroTimer); heroTimer = null; };
+
+      /* =====================================================================
+         CAR CARDS
+      ===================================================================== */
+      function badgeClass(badge) {
+        if (badge === 'Popular') return '!bg-amber-400 !text-ink';
+        if (badge === 'Best value' || badge === 'Economy') return '!bg-emerald-500 !text-white';
+        if (badge === 'Family') return '!bg-sky-500 !text-white';
+        if (badge === 'Exotic') return '!bg-rose-500 !text-white';
+        return '';
+      }
+
+      function carCardHTML(car, i = 0) {
+        const u = units();
+        const up = unitPriceFor(car);
+        const saved = state.saved.has(car.id);
+        const locLabel = state.filters.location !== 'all'
+          ? LOC_BY_ID[state.filters.location].name
+          : `Available at ${car.locations.length} locations`;
+        const delay = Math.min(i * 45, 360);
+        return `
+        <article class="card-anim group relative bg-white rounded-3xl border border-line shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col" style="animation-delay:${delay}ms" data-car="${car.id}">
+          <div class="card-media relative aspect-[16/10] bg-[#EEF1F7] overflow-hidden">
+            <img src="${car.image}" alt="${esc(car.name)}" loading="lazy" data-name="${esc(car.name)}" onerror="this.onerror=null;this.src=window.__fallback(this.dataset.name)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 top-0 p-3 flex items-start justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">${car.badge ? `<span class="badge ${badgeClass(car.badge)}">${car.badge}</span>` : ''}</div>
+              <button type="button" data-fav="${car.id}" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save car'}" class="w-9 h-9 rounded-full bg-white/90 backdrop-blur grid place-items-center shadow-sm hover:bg-white transition ${saved ? 'text-rose-500' : 'text-ink-500'}">${I('heart', 'w-4 h-4' + (saved ? ' fill-rose-500' : ''))}</button>
+            </div>
+            <span class="absolute left-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-ink/80 backdrop-blur text-white text-[11px] font-semibold px-2.5 py-1">${car.category}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col min-w-0">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-400">${car.brand} · ${car.year}</p>
+                <h3 class="font-display font-bold text-lg text-ink leading-snug mt-0.5 truncate">${esc(car.name)}</h3>
+              </div>
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink shrink-0 mt-0.5">${I('star', 'w-3.5 h-3.5 text-amber-400 fill-amber-400')}${car.rating.toFixed(1)}<span class="text-ink-400 font-medium">(${car.reviews})</span></span>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <div class="rounded-xl bg-canvas px-2.5 py-2 text-xs text-ink-500 flex items-center gap-1.5">${I('users', 'w-3.5 h-3.5 text-ink-400 shrink-0')}<span class="truncate">${car.seats} seats</span></div>
+              <div class="rounded-xl bg-canvas px-2.5 py-2 text-xs text-ink-500 flex items-center gap-1.5">${I('cog', 'w-3.5 h-3.5 text-ink-400 shrink-0')}<span class="truncate">${car.transmission === 'Automatic' ? 'Auto' : 'Manual'}</span></div>
+              <div class="rounded-xl bg-canvas px-2.5 py-2 text-xs text-ink-500 flex items-center gap-1.5">${I(car.fuel === 'Electric' ? 'zap' : 'fuel', 'w-3.5 h-3.5 text-ink-400 shrink-0')}<span class="truncate">${car.fuel}</span></div>
+            </div>
+            <p class="mt-3 text-xs text-ink-400 flex items-center gap-1.5">${I('mapPin', 'w-3.5 h-3.5 shrink-0')}<span class="truncate">${esc(locLabel)}</span></p>
+            <div class="mt-auto pt-4">
+              <div class="pt-4 border-t border-line flex items-end justify-between gap-3">
+                <div>
+                  <p class="flex items-baseline gap-1"><span class="font-display font-extrabold text-2xl text-ink">${money(up)}</span><span class="text-xs text-ink-400">/${state.mode === 'hourly' ? 'hour' : 'day'}</span></p>
+                  <p class="text-xs text-ink-400 mt-0.5">${money(up * u)} total · ${u} ${unitWord(u)}</p>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Available</span>
+              </div>
+              <div class="mt-3.5 grid grid-cols-2 gap-2">
+                <button type="button" class="btn btn-ghost" data-open="${car.id}">Details</button>
+                <button type="button" class="btn btn-primary" data-book="${car.id}">Book now</button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+      }
+
+      function miniCardHTML(car) {
+        return `
+        <button type="button" data-open="${car.id}" class="text-left group flex items-center gap-3 p-2.5 rounded-2xl border border-line hover:border-brand-600 hover:shadow-soft transition bg-white">
+          <img src="${car.image}" alt="${esc(car.name)}" loading="lazy" data-name="${esc(car.name)}" onerror="this.onerror=null;this.src=window.__fallback(this.dataset.name)" class="w-20 h-14 rounded-xl object-cover shrink-0 bg-canvas" />
+          <span class="min-w-0"><span class="block font-semibold text-sm text-ink truncate group-hover:text-brand-600">${esc(car.name)}</span><span class="block text-xs text-ink-400 mt-0.5"><span data-usd="${car.price}">${money(car.price)}</span>/day · ★ ${car.rating.toFixed(1)}</span></span>
+        </button>`;
+      }
+
+      function emptyStateHTML() {
+        return `
+        <div class="col-span-full bg-white rounded-3xl border border-dashed border-line p-10 text-center">
+          <div class="mx-auto w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 grid place-items-center">${I('search', 'w-6 h-6')}</div>
+          <h3 class="mt-4 font-display font-bold text-lg text-ink">No cars match your filters</h3>
+          <p class="mt-1 text-sm text-ink-500 max-w-sm mx-auto">Try widening your price range, clearing a filter or choosing another pick-up location.</p>
+          <button type="button" data-remove="all" class="mt-5 btn btn-primary">Reset filters</button>
+        </div>`;
+      }
+
+      /* =====================================================================
+         FILTERS & LISTING
+      ===================================================================== */
+      function filteredCars() {
+        const f = state.filters;
+        const q = f.q.trim().toLowerCase();
+        const list = CARS.filter((c) => {
+          if (f.location !== 'all' && !c.locations.includes(f.location)) return false;
+          if (f.category !== 'all' && c.category !== f.category) return false;
+          if (c.price > f.maxPrice) return false;
+          if (f.transmission.length && !f.transmission.includes(c.transmission)) return false;
+          if (f.fuel.length && !f.fuel.includes(c.fuel)) return false;
+          if (c.seats < f.seats) return false;
+          if (f.features.length && !f.features.every((x) => c.features.includes(x))) return false;
+          if (f.savedOnly && !state.saved.has(c.id)) return false;
+          if (q && !(c.name + ' ' + c.brand + ' ' + c.category + ' ' + c.fuel + ' ' + c.transmission).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+        else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+        else if (state.sort === 'rating') list.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+        else if (state.sort === 'newest') list.sort((a, b) => b.year - a.year || b.price - a.price);
+        return list;
+      }
+
+      function renderCategoryPills() {
+        const cats = ['all', ...CATEGORIES];
+        $('#categoryPills').innerHTML = cats.map((c) => {
+          const n = c === 'all' ? CARS.length : CARS.filter((x) => x.category === c).length;
+          const active = state.filters.category === c;
+          return `<button type="button" class="chip ${active ? 'is-active' : ''}" data-cat="${c}" aria-pressed="${active}">${I(CATEGORY_ICON[c], 'w-3.5 h-3.5')}${c === 'all' ? 'All cars' : c}<span class="text-[11px] ${active ? 'text-white/70' : 'text-ink-300'}">${n}</span></button>`;
+        }).join('');
+      }
+
+      function renderCheckGroup(key, options) {
+        const el = $(`#fg-${key}`);
+        el.innerHTML = options.map((o) => {
+          const n = CARS.filter((c) => (key === 'features' ? c.features.includes(o) : c[key] === o)).length;
+          const checked = state.filters[key].includes(o);
+          return `<label class="flex items-center gap-2.5 py-1.5 text-sm text-ink-500 cursor-pointer hover:text-ink"><input type="checkbox" class="check" data-filter="${key}" value="${esc(o)}" ${checked ? 'checked' : ''} /><span class="flex-1">${esc(o)}</span><span class="text-xs text-ink-300">${n}</span></label>`;
+        }).join('');
+      }
+
+      function renderSeatsPills() {
+        const opts = [[0, 'Any'], [2, '2+'], [4, '4+'], [5, '5+'], [7, '7']];
+        $('#seatsPills').innerHTML = opts.map(([v, label]) =>
+          `<button type="button" class="chip !px-3 !py-1.5 !text-xs ${state.filters.seats === v ? 'is-active' : ''}" data-seats="${v}">${label}</button>`).join('');
+      }
+
+      function renderFilterUI() {
+        const f = state.filters;
+        $('#filterSearch').value = f.q;
+        const range = $('#priceRange');
+        range.value = f.maxPrice;
+        range.style.setProperty('--val', ((f.maxPrice - 40) / (800 - 40)) * 100 + '%');
+        $('#priceLabel').textContent = f.maxPrice >= 800 ? 'Any price' : `Up to ${money(f.maxPrice)}/day`;
+        renderCheckGroup('transmission', ['Automatic', 'Manual']);
+        renderCheckGroup('fuel', ['Petrol', 'Hybrid', 'Electric']);
+        renderCheckGroup('features', FEATURES);
+        renderSeatsPills();
+        renderCategoryPills();
+      }
+
+      function renderActiveChips() {
+        const f = state.filters;
+        const chips = [];
+        if (f.location !== 'all') chips.push(['location', LOC_BY_ID[f.location].name]);
+        if (f.category !== 'all') chips.push(['category', f.category]);
+        if (f.maxPrice < 800) chips.push(['price', `Up to ${money(f.maxPrice)}/day`]);
+        f.transmission.forEach((v) => chips.push(['transmission:' + v, v]));
+        f.fuel.forEach((v) => chips.push(['fuel:' + v, v]));
+        if (f.seats) chips.push(['seats', `${f.seats}+ seats`]);
+        f.features.forEach((v) => chips.push(['features:' + v, v]));
+        if (f.q) chips.push(['q', `“${f.q}”`]);
+        if (f.savedOnly) chips.push(['saved', 'Saved only']);
+        $('#activeChips').innerHTML = chips.map(([k, label]) =>
+          `<button type="button" data-remove="${esc(k)}" class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold px-2.5 py-1 hover:bg-brand-100 transition">${esc(label)}${I('x', 'w-3 h-3')}</button>`).join('')
+          + (chips.length > 1 ? `<button type="button" data-remove="all" class="text-xs font-semibold text-ink-400 hover:text-ink underline ml-1">Clear all</button>` : '');
+      }
+
+      function renderGrid() {
+        const list = filteredCars();
+        $('#resultCount').textContent = list.length;
+        const grid = $('#carGrid');
+        grid.classList.toggle('list-view', state.view === 'list');
+        grid.innerHTML = list.length ? list.map((c, i) => carCardHTML(c, i)).join('') : emptyStateHTML();
+        $('#applyFiltersMobile').textContent = `Show ${list.length} car${list.length === 1 ? '' : 's'}`;
+        renderActiveChips();
+      }
+
+      function resetFilters() {
+        state.filters = defaultFilters();
+        renderFilterUI();
+        renderGrid();
+      }
+
+      function removeFilter(key) {
+        const f = state.filters;
+        if (key === 'all') return resetFilters();
+        if (key === 'location') f.location = 'all';
+        else if (key === 'category') f.category = 'all';
+        else if (key === 'price') f.maxPrice = 800;
+        else if (key === 'seats') f.seats = 0;
+        else if (key === 'q') f.q = '';
+        else if (key === 'saved') f.savedOnly = false;
+        else {
+          const [group, val] = key.split(':');
+          if (f[group]) f[group] = f[group].filter((x) => x !== val);
+        }
+        renderFilterUI();
+        renderGrid();
+      }
+
+      function setCategory(cat) {
+        state.filters.category = cat;
+        renderCategoryPills();
+        renderGrid();
+      }
+
+      function applyQuick(q) {
+        const f = state.filters;
+        if (q === 'budget') { f.maxPrice = 100; f.category = 'all'; }
+        else if (q === '7seats') { f.seats = 7; f.category = 'all'; }
+        else f.category = q;
+        renderFilterUI();
+        renderGrid();
+        $('#fleet').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      /* =====================================================================
+         SEARCH FORM / DATES
+      ===================================================================== */
+      function timeOptions(selected) {
+        return TIMES.map((t) => `<option value="${t}" ${t === selected ? 'selected' : ''}>${t}</option>`).join('');
+      }
+
+      function syncSearchInputs() {
+        const s = state.search;
+        const set = (id, v) => { const el = $(id); if (el && el.value !== v) el.value = v; };
+        set('#pickDate', s.pickupDate); set('#pickTime', s.pickupTime);
+        set('#dropDate', s.dropoffDate); set('#dropTime', s.dropoffTime);
+        set('#bkPickDate', s.pickupDate); set('#bkPickTime', s.pickupTime);
+        set('#bkDropDate', s.dropoffDate); set('#bkDropTime', s.dropoffTime);
+        ['#pickDate', '#bkPickDate'].forEach((id) => { const el = $(id); if (el) el.min = todayStr; });
+        ['#dropDate', '#bkDropDate'].forEach((id) => { const el = $(id); if (el) el.min = s.pickupDate; });
+        if (ddPickup) ddPickup.set(s.pickup);
+        if (ddDropoff) ddDropoff.set(s.dropoff);
+      }
+
+      function normalizeDates(notify) {
+        const s = state.search;
+        if (!s.pickupDate || !s.dropoffDate) return false;
+        if (s.dropoffDate < s.pickupDate) s.dropoffDate = s.pickupDate;
+        if (hoursBetween() <= 0) {
+          s.dropoffDate = addDays(s.pickupDate, 1);
+          s.dropoffTime = s.pickupTime;
+          if (notify) toast('Drop-off moved to the following day', 'calendar');
+        }
+        return true;
+      }
+
+      function updateTripSummaries() {
+        const u = units();
+        const min = Math.min(...CARS.map((c) => unitPriceFor(c)));
+        const s = state.search;
+        const head = `${u} ${unitWord(u)} · ${fmtDate(s.pickupDate)} → ${fmtDate(s.dropoffDate)}`;
+        $('#tripSummary').innerHTML = `${I('calendar', 'w-4 h-4 text-brand-600')}<span><b class="text-ink">${head}</b> · from ${money(min * u)}</span>`;
+        const fl = $('#floatingTrip');
+        if (fl) fl.textContent = `${u} ${unitWord(u)} · from ${money(min * u)}`;
+      }
+
+      function refreshAll() {
+        updateTripSummaries();
+        renderGrid();
+        renderBreakdown();
+      }
+
+      function renderModeUI() {
+        $$('[data-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.mode === state.mode));
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        renderModeUI();
+        refreshAll();
+      }
+
+      /* =====================================================================
+         VEHICLE DETAILS MODAL
+      ===================================================================== */
+      function pickBookingLocation(car) {
+        const f = state.filters.location;
+        if (f !== 'all' && car.locations.includes(f)) return f;
+        if (car.locations.includes(state.search.pickup)) return state.search.pickup;
+        return car.locations[0];
+      }
+
+      function galleryHTML(car) {
+        return `
+        <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#EEF1F7] aspect-[16/10]">
+          <img id="galleryMain" src="${car.imageBig}" alt="${esc(car.name)}" data-name="${esc(car.name)}" onerror="this.onerror=null;this.src=window.__fallback(this.dataset.name)" class="w-full h-full object-cover transition-all duration-500" style="object-position:50% 50%;transform:scale(1)" />
+          <div class="absolute left-3 top-3 sm:left-4 sm:top-4 flex flex-wrap gap-2">
+            ${car.badge ? `<span class="badge ${badgeClass(car.badge)}">${car.badge}</span>` : ''}
+            <span class="badge">${car.category}</span>
+          </div>
+          <span class="absolute right-3 top-3 sm:right-4 sm:top-4 badge"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Available</span>
+          <div class="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-center justify-between bg-gradient-to-t from-black/50 to-transparent">
+            <span id="galleryLabel" class="text-xs font-semibold text-white">Exterior</span>
+            <div class="flex gap-1.5">
+              <button type="button" data-gallery="-1" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur text-white grid place-items-center transition" aria-label="Previous photo">${I('chevronLeft', 'w-4 h-4')}</button>
+              <button type="button" data-gallery="1" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur text-white grid place-items-center transition" aria-label="Next photo">${I('chevronRight', 'w-4 h-4')}</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 grid grid-cols-4 gap-2.5 sm:gap-3">
+          ${GALLERY_VIEWS.map((v, i) => `
+            <button type="button" data-view="${i}" aria-label="${v.label}" class="gallery-thumb relative rounded-xl overflow-hidden aspect-[16/10] bg-[#EEF1F7] ring-2 transition ${i === 0 ? 'ring-brand-600' : 'ring-transparent hover:ring-brand-200'}">
+              <img src="${car.image}" alt="" loading="lazy" data-name="${esc(car.name)}" onerror="this.onerror=null;this.src=window.__fallback(this.dataset.name)" class="w-full h-full object-cover" style="object-position:${v.pos};transform:scale(${v.scale})" />
+            </button>`).join('')}
+        </div>`;
+      }
+
+      function specsHTML(car) {
+        const items = [
+          ['users', `${car.seats} seats`], ['door', `${car.doors} doors`], ['cog', car.transmission], [car.fuel === 'Electric' ? 'zap' : 'fuel', car.fuel],
+          ['gauge', car.power], ['speed', car.topSpeed], ['timer', `0–60 in ${car.accel}`], ['luggage', `${car.luggage} bags`]
+        ];
+        return `<div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">${items.map(([ic, label]) => `
+          <div class="rounded-2xl bg-canvas p-3.5">
+            <span class="text-brand-600">${I(ic, 'w-4 h-4')}</span>
+            <p class="mt-2 text-sm font-bold text-ink">${esc(label)}</p>
+          </div>`).join('')}</div>`;
+      }
+
+      function tabsHTML(car) {
+        const idx = CARS.findIndex((c) => c.id === car.id);
+        const revs = [0, 1, 2].map((k) => REVIEWS[(idx + k * 2) % REVIEWS.length]);
+        return `
+        <div class="mt-8">
+          <div class="flex border-b border-line overflow-x-auto no-scrollbar" role="tablist">
+            <button type="button" class="tab-btn is-active" data-tab="overview">Overview</button>
+            <button type="button" class="tab-btn" data-tab="features">Features</button>
+            <button type="button" class="tab-btn" data-tab="terms">Rental terms</button>
+            <button type="button" class="tab-btn" data-tab="reviews">Reviews (${car.reviews})</button>
+          </div>
+
+          <div data-panel="overview" class="pt-5 space-y-6">
+            <p class="text-ink-500 leading-relaxed">${esc(car.description)}</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${['Basic insurance included', 'Free cancellation up to 24h', '24/7 roadside assistance', car.mileage === 'Unlimited' ? 'Unlimited mileage' : `${car.mileage} included`].map((t) =>
+                `<div class="flex items-center gap-2.5 rounded-2xl bg-canvas p-3.5 text-sm font-medium text-ink">${I('circleCheck', 'w-4 h-4 text-emerald-600 shrink-0')}<span>${esc(t)}</span></div>`).join('')}
+            </div>
+            <div class="rounded-2xl border border-line p-4 sm:p-5">
+              <h4 class="font-display font-bold text-sm text-ink">Pick-up locations</h4>
+              <div class="mt-3 flex flex-wrap gap-2">
+                ${car.locations.map((id) => `<span class="chip !cursor-default">${I(LOC_BY_ID[id].tag === 'Airport' ? 'plane' : 'building', 'w-3.5 h-3.5')}${esc(LOC_BY_ID[id].name)}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="features" class="pt-5 hidden">
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${car.features.map((f) => `<div class="flex items-center gap-3 rounded-2xl border border-line p-3.5 text-sm font-semibold text-ink"><span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 grid place-items-center shrink-0">${I('check', 'w-4 h-4')}</span>${esc(f)}</div>`).join('')}
+            </div>
+            <p class="mt-4 text-xs text-ink-400">Colour: ${esc(car.color)} · Model year ${car.year}. Specifications may vary slightly by vehicle.</p>
+          </div>
+
+          <div data-panel="terms" class="pt-5 hidden">
+            <dl class="divide-y divide-line rounded-2xl border border-line">
+              ${[
+                ['Minimum driver age', `${car.minAge} years`],
+                ['Driver’s licence', 'Valid licence held for 12+ months'],
+                ['Security deposit', `${money(car.deposit)} refundable (waived with Full Coverage)`],
+                ['Mileage', car.mileage === 'Unlimited' ? 'Unlimited' : `${car.mileage}, then $0.65 per mile`],
+                ['Fuel policy', car.fuel === 'Electric' ? 'Return with 80%+ charge, or add prepaid charge' : 'Return with the same level, or add prepaid fuel'],
+                ['Cancellation', 'Free up to 24 hours before pick-up']
+              ].map(([k, v]) => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-4"><dt class="text-sm text-ink-500">${k}</dt><dd class="text-sm font-semibold text-ink sm:text-right">${esc(v)}</dd></div>`).join('')}
+            </dl>
+          </div>
+
+          <div data-panel="reviews" class="pt-5 hidden">
+            <div class="flex items-center gap-4 rounded-2xl bg-canvas p-4">
+              <span class="font-display font-extrabold text-3xl text-ink">${car.rating.toFixed(1)}</span>
+              <div>
+                <div class="flex items-center gap-0.5 text-amber-400">${[1, 2, 3, 4, 5].map(() => I('star', 'w-4 h-4 fill-amber-400')).join('')}</div>
+                <p class="text-xs text-ink-400 mt-1">${car.reviews} verified rentals</p>
+              </div>
+            </div>
+            <div class="mt-4 space-y-3">
+              ${revs.map((r) => `
+                <div class="rounded-2xl border border-line p-4">
+                  <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-gradient-to-br ${r.grad} text-white text-xs font-bold grid place-items-center">${r.initials}</span>
+                    <div class="min-w-0 flex-1"><p class="text-sm font-bold text-ink">${r.name}</p><p class="text-xs text-ink-400">${r.date}</p></div>
+                    <span class="inline-flex items-center gap-0.5 text-amber-400">${Array.from({ length: r.rating }, () => I('star', 'w-3.5 h-3.5 fill-amber-400')).join('')}</span>
+                  </div>
+                  <p class="mt-3 text-sm text-ink-500 leading-relaxed">“${esc(r.text)}”</p>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+      }
+
+      function bookingStep1HTML(car) {
+        const s = state.search;
+        return `
+        <div class="space-y-3">
+          <div class="dd relative" id="ddBookLoc" data-icon="mapPin"></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="field !p-3 !min-h-0">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <label class="f-label !text-[10px]" for="bkPickDate">Pick-up</label>
+                  <select id="bkPickTime" class="time-select" data-bk="pickupTime" aria-label="Pick-up time">${timeOptions(s.pickupTime)}</select>
+                </div>
+                <input id="bkPickDate" type="date" data-bk="pickupDate" value="${s.pickupDate}" min="${todayStr}" class="!text-[13px] mt-0.5" />
+              </div>
+            </div>
+            <div class="field !p-3 !min-h-0">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <label class="f-label !text-[10px]" for="bkDropDate">Drop-off</label>
+                  <select id="bkDropTime" class="time-select" data-bk="dropoffTime" aria-label="Drop-off time">${timeOptions(s.dropoffTime)}</select>
+                </div>
+                <input id="bkDropDate" type="date" data-bk="dropoffDate" value="${s.dropoffDate}" min="${s.pickupDate}" class="!text-[13px] mt-0.5" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[13px] font-bold text-ink mb-2">Extras</p>
+          <div class="space-y-1.5">
+            ${ADDONS.map((a) => `
+            <label class="flex items-center gap-3 p-2.5 rounded-xl border border-line hover:border-brand-200 cursor-pointer transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50">
+              <input type="checkbox" class="check" data-addon="${a.id}" />
+              <span class="w-8 h-8 rounded-lg bg-canvas text-ink-500 grid place-items-center shrink-0">${I(a.icon, 'w-4 h-4')}</span>
+              <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-ink">${a.name}</span><span class="block text-xs text-ink-400 truncate">${a.desc}</span></span>
+              <span class="text-xs font-bold text-ink shrink-0"><span data-usd="${a.price}">${money(a.price)}</span><span class="text-ink-400 font-medium">${a.perDay ? '/day' : ''}</span></span>
+            </label>`).join('')}
+          </div>
+        </div>
+
+        <div>
+          <div class="flex gap-2">
+            <div class="field flex-1 !min-h-0 !py-2 !px-3"><input id="promoInput" type="text" placeholder="Promo code" class="!text-sm uppercase" aria-label="Promo code" /></div>
+            <button type="button" id="promoApply" class="btn btn-ghost">Apply</button>
+          </div>
+          <div class="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-ink-400">Try:
+            <button type="button" data-promo="DRIVO10" class="rounded-md bg-canvas border border-line px-1.5 py-0.5 font-mono font-bold text-[11px] text-ink-500 hover:border-brand-600 hover:text-brand-600">DRIVO10</button>
+            <button type="button" data-promo="WEEKEND" class="rounded-md bg-canvas border border-line px-1.5 py-0.5 font-mono font-bold text-[11px] text-ink-500 hover:border-brand-600 hover:text-brand-600">WEEKEND</button>
+          </div>
+          <p id="promoMsg" class="mt-1.5 text-xs font-medium hidden"></p>
+        </div>
+
+        <div id="bkBreakdown" class="rounded-2xl bg-canvas p-4"></div>
+        <button type="button" id="bkContinue" class="btn btn-primary btn-lg w-full">Continue</button>
+        <p class="text-center text-xs text-ink-400 flex items-center justify-center gap-1.5">${I('lock', 'w-3.5 h-3.5')} No payment now · free cancellation</p>`;
+      }
+
+      function bookingStep2HTML() {
+        return `
+        <form id="driverForm" class="space-y-3.5" novalidate>
+          <div>
+            <label class="block text-xs font-semibold text-ink-500 mb-1.5" for="drvName">Full name</label>
+            <input id="drvName" name="name" type="text" autocomplete="name" placeholder="Alex Morgan" class="input" />
+            <p class="field-error hidden mt-1 text-xs font-medium text-rose-600">Please enter your full name</p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-ink-500 mb-1.5" for="drvEmail">Email</label>
+              <input id="drvEmail" name="email" type="email" autocomplete="email" placeholder="alex@example.com" class="input" />
+              <p class="field-error hidden mt-1 text-xs font-medium text-rose-600">Enter a valid email</p>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-500 mb-1.5" for="drvPhone">Phone</label>
+              <input id="drvPhone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 234 5678" class="input" />
+              <p class="field-error hidden mt-1 text-xs font-medium text-rose-600">Enter a valid phone number</p>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink-500 mb-1.5" for="drvFlight">Flight number <span class="text-ink-300 font-normal">(optional)</span></label>
+            <input id="drvFlight" name="flight" type="text" placeholder="e.g. BA 178" class="input" />
+          </div>
+          <fieldset>
+            <legend class="block text-xs font-semibold text-ink-500 mb-1.5">Payment</legend>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="pay-option"><input type="radio" name="pay" value="pickup" checked class="sr-only" />${I('key', 'w-4 h-4')}<span>Pay at pick-up</span></label>
+              <label class="pay-option"><input type="radio" name="pay" value="card" class="sr-only" />${I('creditCard', 'w-4 h-4')}<span>Pay now</span></label>
+            </div>
+          </fieldset>
+          <div id="cardFields" class="hidden space-y-3 rounded-2xl bg-canvas p-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-ink-500 mb-1.5" for="cardNum">Card number</label>
+              <input id="cardNum" type="text" inputmode="numeric" maxlength="19" placeholder="4242 •••• •••• 4242" class="input" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-xs font-semibold text-ink-500 mb-1.5" for="cardExp">Expiry</label><input id="cardExp" type="text" maxlength="5" placeholder="MM/YY" class="input" /></div>
+              <div><label class="block text-xs font-semibold text-ink-500 mb-1.5" for="cardCvc">CVC</label><input id="cardCvc" type="text" inputmode="numeric" maxlength="4" placeholder="123" class="input" /></div>
+            </div>
+            <p class="text-[11px] text-ink-400 flex items-center gap-1.5">${I('lock', 'w-3.5 h-3.5')} Demo checkout — no real card is needed.</p>
+          </div>
+          <label class="flex items-start gap-2.5 text-xs text-ink-500 cursor-pointer"><input type="checkbox" id="drvTerms" class="check mt-0.5" checked /><span>I agree to the rental terms and cancellation policy.</span></label>
+          <p id="drvTermsError" class="hidden text-xs font-medium text-rose-600">Please accept the rental terms to continue.</p>
+          <div class="flex gap-2 pt-1">
+            <button type="button" id="bkBack" class="btn btn-ghost">Back</button>
+            <button type="submit" class="btn btn-primary btn-lg flex-1">Confirm reservation</button>
+          </div>
+        </form>`;
+      }
+
+      function bookingCardHTML(car) {
+        return `
+        <div id="bookingCard" class="bg-white rounded-3xl border border-line shadow-card p-5 sm:p-6">
+          <div id="bookSteps" class="flex items-center gap-2 text-xs font-semibold">
+            ${[1, 2, 3].map((i, k) => `${k ? '<span class="flex-1 h-px bg-line"></span>' : ''}<span class="flex items-center gap-1.5" data-step="${i}"><span class="w-6 h-6 rounded-full grid place-items-center text-[11px]"></span>${['Trip', 'Driver', 'Done'][k]}</span>`).join('')}
+          </div>
+          <div class="mt-5 flex items-end justify-between gap-3">
+            <div>
+              <div class="flex items-baseline gap-1">
+                <span class="font-display font-extrabold text-3xl text-ink" data-bk="unitPrice"></span>
+                <span class="text-sm text-ink-400" data-bk="unitLabel"></span>
+              </div>
+              <p class="text-xs text-ink-400 mt-0.5">Free cancellation · No deposit</p>
+            </div>
+            <span class="inline-flex items-center gap-1 text-sm font-bold text-ink">${I('star', 'w-4 h-4 text-amber-400 fill-amber-400')}${car.rating.toFixed(1)}<span class="text-ink-400 font-medium">(${car.reviews})</span></span>
+          </div>
+          <div class="mt-4 inline-flex p-1 rounded-xl bg-canvas border border-line w-full" role="group" aria-label="Rental mode">
+            <button type="button" data-mode="daily" class="mode-btn flex-1 rounded-lg py-1.5 text-xs font-semibold">Daily</button>
+            <button type="button" data-mode="hourly" class="mode-btn flex-1 rounded-lg py-1.5 text-xs font-semibold">Hourly</button>
+          </div>
+          <div id="bookStep1" class="mt-4 space-y-4">${bookingStep1HTML(car)}</div>
+          <div id="bookStep2" class="mt-4 hidden">${bookingStep2HTML()}</div>
+          <div id="bookStep3" class="mt-4 hidden"></div>
+        </div>`;
+      }
+
+      function detailHTML(car) {
+        const similar = CARS.filter((c) => c.id !== car.id)
+          .sort((a, b) => ((b.category === car.category) - (a.category === car.category)) || Math.abs(a.price - car.price) - Math.abs(b.price - car.price))
+          .slice(0, 3);
+        return `
+        <div class="sticky top-0 z-20 flex items-center justify-between gap-3 px-4 sm:px-6 h-16 bg-white/90 backdrop-blur border-b border-line sm:rounded-t-3xl">
+          <button type="button" data-close class="inline-flex items-center gap-2 text-sm font-semibold text-ink-500 hover:text-ink transition">
+            ${I('chevronLeft', 'w-4 h-4')} <span>Back to results</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" data-share class="w-10 h-10 rounded-xl border border-line bg-white grid place-items-center text-ink-500 hover:text-ink hover:border-ink-300 transition" aria-label="Share this car">${I('share', 'w-4 h-4')}</button>
+            <button type="button" data-fav="${car.id}" aria-pressed="${state.saved.has(car.id)}" aria-label="Save car" class="w-10 h-10 rounded-xl border border-line bg-white grid place-items-center transition ${state.saved.has(car.id) ? 'text-rose-500' : 'text-ink-500'} hover:border-ink-300">${I('heart', 'w-4 h-4' + (state.saved.has(car.id) ? ' fill-rose-500' : ''))}</button>
+            <button type="button" data-close class="w-10 h-10 rounded-xl border border-line bg-white grid place-items-center text-ink-500 hover:text-ink hover:border-ink-300 transition" aria-label="Close">${I('x', 'w-4 h-4')}</button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6 lg:p-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 xl:col-span-8 min-w-0">
+              ${galleryHTML(car)}
+
+              <div class="mt-6">
+                <p class="text-xs font-semibold uppercase tracking-wider text-ink-400">${car.brand} · ${car.year} · ${esc(car.color)}</p>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">${esc(car.name)}</h2>
+                <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-500">
+                  <span class="inline-flex items-center gap-1 font-bold text-ink">${I('star', 'w-4 h-4 text-amber-400 fill-amber-400')}${car.rating.toFixed(1)} <span class="font-medium text-ink-400">(${car.reviews} reviews)</span></span>
+                  <span class="inline-flex items-center gap-1.5">${I('mapPin', 'w-4 h-4 text-ink-400')}${car.locations.length} pick-up locations</span>
+                  <span class="inline-flex items-center gap-1.5 text-emerald-600 font-semibold">${I('circleCheck', 'w-4 h-4')} Instant confirmation</span>
+                </div>
+              </div>
+
+              ${specsHTML(car)}
+              ${tabsHTML(car)}
+
+              <div class="mt-8">
+                <h3 class="font-display font-bold text-base text-ink">Similar cars</h3>
+                <div class="mt-3 grid sm:grid-cols-3 gap-3">${similar.map(miniCardHTML).join('')}</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24">
+              ${bookingCardHTML(car)}
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:hidden sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-line px-4 py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="flex items-baseline gap-1"><span class="font-display font-extrabold text-xl text-ink" data-bk="unitPrice"></span><span class="text-xs text-ink-400" data-bk="unitLabel"></span></p>
+            <p class="text-[11px] text-ink-400" data-bk="miniTotal"></p>
+          </div>
+          <button type="button" id="mobileBookBtn" class="btn btn-primary btn-lg">Book now</button>
+        </div>`;
+      }
+
+      function openCar(id, opts = {}) {
+        const car = CARS.find((c) => c.id === id);
+        if (!car) return;
+        state.activeCar = car;
+        state.booking = { location: pickBookingLocation(car), addons: {}, promo: '', step: 1 };
+        $('#detailPanel').innerHTML = detailHTML(car);
+        setupDropdown($('#ddBookLoc'), {
+          items: car.locations.map((l) => LOC_BY_ID[l]),
+          value: state.booking.location,
+          label: 'Pick-up & return location',
+          onChange: (locId) => { state.booking.location = locId; }
+        });
+        renderModeUI();
+        renderBreakdown();
+        setStep(1, true);
+        const modal = $('#detailModal');
+        if (modal.classList.contains('hidden')) { modal.classList.remove('hidden'); lockScroll(true); }
+        $('#detailScroll').scrollTop = 0;
+        if (opts.focusBooking) {
+          setTimeout(() => { const c = $('#bookingCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 140);
+        }
+      }
+
+      function closeDetail() {
+        const modal = $('#detailModal');
+        if (modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        state.activeCar = null;
+        syncScrollLock();
+      }
+
+      function setGallery(i) {
+        const car = state.activeCar;
+        if (!car) return;
+        const n = GALLERY_VIEWS.length;
+        const idx = (i + n) % n;
+        const v = GALLERY_VIEWS[idx];
+        const img = $('#galleryMain');
+        if (!img) return;
+        img.style.objectPosition = v.pos;
+        img.style.transform = `scale(${v.scale})`;
+        $('#galleryLabel').textContent = v.label;
+        $$('.gallery-thumb').forEach((b, k) => {
+          b.classList.toggle('ring-brand-600', k === idx);
+          b.classList.toggle('ring-transparent', k !== idx);
+        });
+      }
+
+      function setTab(name) {
+        $$('#detailPanel [data-tab]').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === name));
+        $$('#detailPanel [data-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== name));
+      }
+
+      function setStep(n, silent) {
+        state.booking.step = n;
+        [1, 2, 3].forEach((i) => { const p = $(`#bookStep${i}`); if (p) p.classList.toggle('hidden', i !== n); });
+        $$('#bookSteps [data-step]').forEach((el) => {
+          const i = +el.dataset.step;
+          const bubble = el.querySelector('span');
+          el.className = 'flex items-center gap-1.5 ' + (i <= n ? 'text-brand-600' : 'text-ink-400');
+          bubble.className = 'w-6 h-6 rounded-full grid place-items-center text-[11px] ' + (i < n ? 'bg-brand-100 text-brand-700' : i === n ? 'bg-brand-600 text-white' : 'bg-canvas border border-line text-ink-400');
+          bubble.innerHTML = i < n ? I('check', 'w-3.5 h-3.5') : i;
+        });
+        if (!silent && n > 1) { const c = $('#bookingCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      }
+
+      function renderBreakdown() {
+        const car = state.activeCar;
+        if (!car) return;
+        const q = quote(car);
+        $$('[data-bk="unitPrice"]').forEach((el) => { el.textContent = money(q.unitPrice); });
+        $$('[data-bk="unitLabel"]').forEach((el) => { el.textContent = '/' + (q.hourly ? 'hour' : 'day'); });
+        $$('[data-bk="miniTotal"]').forEach((el) => { el.textContent = `${money(q.total)} total · ${q.units} ${q.unitLabel}`; });
+        $$('[data-usd]').forEach((el) => { el.textContent = money(+el.dataset.usd); });
+        const box = $('#bkBreakdown');
+        if (!box) return;
+        box.innerHTML = `
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between text-ink-500"><span>${money(q.unitPrice)} × ${q.units} ${q.unitLabel}</span><span class="font-semibold text-ink">${money(q.base)}</span></div>
+            ${q.lines.map((l) => `<div class="flex justify-between text-ink-500"><span>${esc(l.label)}</span><span class="font-semibold text-ink">${money(l.cost)}</span></div>`).join('')}
+            ${q.discount ? `<div class="flex justify-between text-emerald-600"><span>Promo ${esc(state.booking.promo)}</span><span class="font-semibold">−${money(q.discount)}</span></div>` : ''}
+            <div class="flex justify-between text-ink-500"><span>Taxes &amp; fees (12%)</span><span class="font-semibold text-ink">${money(q.taxes)}</span></div>
+            <div class="pt-2.5 border-t border-line flex justify-between items-baseline"><span class="font-semibold text-ink">Total</span><span class="font-display font-extrabold text-2xl text-ink">${money(q.total)}</span></div>
+          </div>`;
+        const btn = $('#bkContinue');
+        if (btn) btn.innerHTML = `Continue · ${money(q.total)} ${I('arrowRight', 'w-4 h-4')}`;
+      }
+
+      function showPromoMsg(text, ok) {
+        const msg = $('#promoMsg');
+        if (!msg) return;
+        msg.textContent = text;
+        msg.className = 'mt-1.5 text-xs font-medium ' + (ok ? 'text-emerald-600' : 'text-rose-600');
+      }
+
+      function applyPromo(code) {
+        const car = state.activeCar;
+        if (!car) return;
+        code = (code || '').trim().toUpperCase();
+        const input = $('#promoInput');
+        if (input) input.value = code;
+        if (!code) { state.booking.promo = ''; const m = $('#promoMsg'); if (m) m.className = 'hidden'; renderBreakdown(); return; }
+        const p = PROMOS[code];
+        if (!p) { state.booking.promo = ''; showPromoMsg('Invalid code. Try DRIVO10, EV15 or WEEKEND.', false); renderBreakdown(); return; }
+        if (p.category && p.category !== car.category) {
+          state.booking.promo = '';
+          showPromoMsg(`${code} is valid for ${p.category} cars only.`, false);
+          renderBreakdown();
+          return;
+        }
+        state.booking.promo = code;
+        showPromoMsg(`${p.label} applied.`, true);
+        toast(`Promo ${code} applied — ${p.label}`, 'tag');
+        renderBreakdown();
+      }
+
+      function markInvalid(input, invalid) {
+        input.classList.toggle('is-invalid', invalid);
+        const err = input.parentElement.querySelector('.field-error');
+        if (err) err.classList.toggle('hidden', !invalid);
+      }
+
+      function submitDriver(form) {
+        const car = state.activeCar;
+        if (!car) return;
+        const name = $('#drvName');
+        const email = $('#drvEmail');
+        const phone = $('#drvPhone');
+        const badName = name.value.trim().length < 2;
+        const badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+        const badPhone = phone.value.replace(/\D/g, '').length < 7;
+        markInvalid(name, badName); markInvalid(email, badEmail); markInvalid(phone, badPhone);
+        const termsOk = $('#drvTerms').checked;
+        $('#drvTermsError').classList.toggle('hidden', termsOk);
+        if (badName || badEmail || badPhone || !termsOk) {
+          const card = $('#bookingCard');
+          card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+          (badName ? name : badEmail ? email : badPhone ? phone : $('#drvTerms')).focus();
+          return;
+        }
+        const q = quote(car);
+        const loc = LOC_BY_ID[state.booking.location];
+        const s = state.search;
+        const booking = {
+          ref: 'DRV-' + Math.random().toString(36).slice(2, 7).toUpperCase(),
+          carId: car.id,
+          carName: car.name,
+          image: car.image,
+          locationId: loc.id,
+          locationName: loc.name,
+          pickupDate: s.pickupDate,
+          pickupTime: s.pickupTime,
+          dropoffDate: s.dropoffDate,
+          dropoffTime: s.dropoffTime,
+          mode: state.mode,
+          units: q.units,
+          unitLabel: q.unitLabel,
+          total: q.total,
+          addons: q.lines.map((l) => l.label),
+          driver: { name: name.value.trim(), email: email.value.trim(), phone: phone.value.trim(), flight: $('#drvFlight').value.trim() },
+          payment: (form.querySelector('input[name="pay"]:checked') || {}).value || 'pickup',
+          status: 'Confirmed',
+          createdAt: Date.now()
+        };
+        state.bookings.unshift(booking);
+        store.set('drivo_bookings', state.bookings);
+        updateBadges();
+        const step3 = $('#bookStep3');
+        step3.innerHTML = `
+          <div class="text-center py-2">
+            <div class="mx-auto w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 grid place-items-center success-pop">${I('circleCheck', 'w-8 h-8')}</div>
+            <h3 class="mt-4 font-display font-extrabold text-xl text-ink">Reservation confirmed</h3>
+            <p class="mt-1 text-sm text-ink-500">We've emailed the details to <span class="font-semibold text-ink">${esc(booking.driver.email)}</span>.</p>
+            <div class="mt-4 inline-flex items-center gap-2 rounded-xl bg-canvas border border-line px-3 py-2">
+              <span class="text-xs text-ink-400">Booking ref</span>
+              <span class="font-mono font-bold text-sm text-ink">${booking.ref}</span>
+              <button type="button" data-copy="${booking.ref}" class="text-brand-600 text-xs font-semibold hover:underline">Copy</button>
+            </div>
+            <dl class="mt-5 text-left space-y-2 text-sm border-t border-line pt-4">
+              <div class="flex justify-between gap-3"><dt class="text-ink-400">Car</dt><dd class="font-semibold text-ink text-right">${esc(booking.carName)}</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-ink-400">Pick-up</dt><dd class="font-semibold text-ink text-right">${fmtDate(booking.pickupDate)} · ${booking.pickupTime}</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-ink-400">Drop-off</dt><dd class="font-semibold text-ink text-right">${fmtDate(booking.dropoffDate)} · ${booking.dropoffTime}</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-ink-400">Location</dt><dd class="font-semibold text-ink text-right">${esc(booking.locationName)}</dd></div>
+              ${booking.addons.length ? `<div class="flex justify-between gap-3"><dt class="text-ink-400">Extras</dt><dd class="font-semibold text-ink text-right">${esc(booking.addons.join(', '))}</dd></div>` : ''}
+              <div class="flex justify-between gap-3 pt-2 border-t border-line"><dt class="font-semibold text-ink">Total</dt><dd class="font-display font-extrabold text-xl text-ink">${money(booking.total)}</dd></div>
+            </dl>
+            <div class="mt-6 grid gap-2">
+              <button type="button" id="viewTripsBtn" class="btn btn-primary btn-lg w-full">View my trips</button>
+              <button type="button" data-close class="btn btn-ghost w-full">Back to fleet</button>
+            </div>
+          </div>`;
+        setStep(3);
+        toast(`Booking ${booking.ref} confirmed`, 'circleCheck');
+      }
+
+      /* =====================================================================
+         SAVED / TRIPS / AUTH
+      ===================================================================== */
+      function toggleFav(id) {
+        const car = CARS.find((c) => c.id === id);
+        if (!car) return;
+        if (state.saved.has(id)) { state.saved.delete(id); toast(`${car.name} removed from saved`, 'heart'); }
+        else { state.saved.add(id); toast(`${car.name} saved`, 'heart'); }
+        store.set('drivo_saved', [...state.saved]);
+        syncFavButtons();
+      }
+
+      function syncFavButtons() {
+        $$('[data-fav]').forEach((b) => {
+          const on = state.saved.has(b.dataset.fav);
+          b.setAttribute('aria-pressed', on);
+          b.classList.toggle('text-rose-500', on);
+          b.classList.toggle('text-ink-500', !on);
+          const svg = b.querySelector('svg');
+          if (svg) svg.classList.toggle('fill-rose-500', on);
+        });
+        const n = state.saved.size;
+        const badge = $('#savedCount');
+        badge.textContent = n;
+        badge.classList.toggle('hidden', n === 0);
+        if (state.filters.savedOnly) renderGrid();
+      }
+
+      function updateBadges() {
+        const n = state.bookings.filter((b) => b.status === 'Confirmed').length;
+        const badge = $('#tripsCount');
+        badge.textContent = n;
+        badge.classList.toggle('hidden', n === 0);
+      }
+
+      function renderTrips() {
+        const box = $('#tripsList');
+        if (!state.bookings.length) {
+          box.innerHTML = `
+            <div class="text-center py-12">
+              <div class="mx-auto w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 grid place-items-center">${I('calendar', 'w-6 h-6')}</div>
+              <h3 class="mt-4 font-display font-bold text-base text-ink">No trips yet</h3>
+              <p class="mt-1 text-sm text-ink-500 max-w-xs mx-auto">When you reserve a car it will appear here with your booking reference and pick-up details.</p>
+            </div>`;
+          return;
+        }
+        box.innerHTML = state.bookings.map((b) => `
+          <div class="rounded-2xl border border-line p-4 ${b.status === 'Cancelled' ? 'opacity-60' : ''}">
+            <div class="flex gap-3">
+              <img src="${b.image}" alt="" data-name="${esc(b.carName)}" onerror="this.onerror=null;this.src=window.__fallback(this.dataset.name)" class="w-20 h-14 rounded-xl object-cover shrink-0 bg-canvas" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold text-brand-600">${esc(b.ref)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${b.status === 'Confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-canvas text-ink-400'}">${b.status}</span>
+                </div>
+                <p class="font-semibold text-sm text-ink truncate mt-0.5">${esc(b.carName)}</p>
+                <p class="text-xs text-ink-400">${fmtDate(b.pickupDate)} ${b.pickupTime} → ${fmtDate(b.dropoffDate)} ${b.dropoffTime}</p>
+              </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-line flex items-center justify-between gap-3 text-sm">
+              <span class="text-ink-400 truncate">${esc(b.locationName)}</span>
+              <span class="font-display font-extrabold text-ink shrink-0">${money(b.total)}</span>
+            </div>
+            ${b.status === 'Confirmed' ? `
+            <div class="mt-3 flex gap-2">
+              <button type="button" data-cancel="${esc(b.ref)}" class="btn btn-ghost flex-1 !py-2 !text-xs">Cancel booking</button>
+              <button type="button" data-open="${esc(b.carId)}" class="btn btn-ghost flex-1 !py-2 !text-xs">View car</button>
+            </div>` : ''}
+          </div>`).join('');
+      }
+
+      function cancelBooking(ref, btn) {
+        if (btn.dataset.armed) {
+          const b = state.bookings.find((x) => x.ref === ref);
+          if (b) { b.status = 'Cancelled'; store.set('drivo_bookings', state.bookings); }
+          renderTrips();
+          updateBadges();
+          toast(`Booking ${ref} cancelled`, 'info');
+        } else {
+          btn.dataset.armed = '1';
+          btn.textContent = 'Confirm cancel?';
+          btn.classList.add('!text-rose-600', '!border-rose-300');
+          setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = 'Cancel booking'; btn.classList.remove('!text-rose-600', '!border-rose-300'); } }, 3000);
+        }
+      }
+
+      function openTrips() { renderTrips(); $('#tripsDrawer').classList.remove('hidden'); lockScroll(true); }
+      function closeTrips() { if ($('#tripsDrawer').classList.contains('hidden')) return; $('#tripsDrawer').classList.add('hidden'); syncScrollLock(); }
+      function openAuth() { $('#authModal').classList.remove('hidden'); lockScroll(true); setTimeout(() => $('#authEmail').focus(), 60); }
+      function closeAuth() { if ($('#authModal').classList.contains('hidden')) return; $('#authModal').classList.add('hidden'); syncScrollLock(); }
+
+      function renderUser() {
+        const u = state.user;
+        $('#signInBtn').classList.toggle('hidden', !!u);
+        $('#signInBtn').classList.toggle('sm:inline-flex', !u);
+        $('#userBtn').classList.toggle('hidden', !u);
+        $('#userBtn').classList.toggle('sm:inline-flex', !!u);
+        if (u) {
+          $('#userInitials').textContent = u.initials;
+          $('#userName').textContent = u.name.split(' ')[0];
+        }
+        const mob = $('#signInBtnMobile');
+        if (mob) mob.textContent = u ? `Hi, ${u.name.split(' ')[0]} — sign out` : 'Sign in';
+      }
+
+      /* =====================================================================
+         OVERLAY / SCROLL LOCK
+      ===================================================================== */
+      let scrollLocks = 0;
+      function lockScroll(on) {
+        scrollLocks = Math.max(0, scrollLocks + (on ? 1 : -1));
+        document.body.classList.toggle('overflow-hidden', scrollLocks > 0);
+      }
+      function syncScrollLock() {
+        const open = !$('#detailModal').classList.contains('hidden') || !$('#tripsDrawer').classList.contains('hidden') || !$('#authModal').classList.contains('hidden') || !$('#filtersBackdrop').classList.contains('hidden');
+        scrollLocks = open ? 1 : 0;
+        document.body.classList.toggle('overflow-hidden', open);
+      }
+      function toggleFilters(open) {
+        $('#filters').classList.toggle('-translate-x-full', !open);
+        $('#filtersBackdrop').classList.toggle('hidden', !open);
+        syncScrollLock();
+      }
+      function toggleMobileMenu(open) {
+        $('#mobileMenu').classList.toggle('hidden', !open);
+        $('#menuBtn').setAttribute('aria-expanded', open);
+      }
+
+      /* =====================================================================
+         GLOBAL EVENT HANDLERS
+      ===================================================================== */
+      function onDocumentClick(e) {
+        const t = e.target;
+
+        // close open dropdowns when clicking outside
+        $$('.dd-menu').forEach((menu) => {
+          if (!menu.classList.contains('hidden') && !menu.parentElement.contains(t)) {
+            menu.classList.add('hidden');
+            menu.parentElement.querySelector('button').setAttribute('aria-expanded', 'false');
+          }
+        });
+        // close user menu
+        const um = $('#userMenu');
+        if (um && !um.classList.contains('hidden') && !$('#userWrap').contains(t)) um.classList.add('hidden');
+
+        let el;
+        if ((el = t.closest('[data-close]'))) {
+          if (el.closest('#detailModal')) closeDetail();
+          else if (el.closest('#tripsDrawer')) closeTrips();
+          else if (el.closest('#authModal')) closeAuth();
+          else if (el.closest('#filters')) toggleFilters(false);
+          return;
+        }
+        if ((el = t.closest('[data-open]'))) { closeTrips(); openCar(el.dataset.open); return; }
+        if ((el = t.closest('[data-book]'))) { openCar(el.dataset.book, { focusBooking: true }); return; }
+        if ((el = t.closest('[data-fav]'))) { toggleFav(el.dataset.fav); return; }
+        if ((el = t.closest('[data-cat]'))) { setCategory(el.dataset.cat); return; }
+        if ((el = t.closest('[data-quick]'))) { applyQuick(el.dataset.quick); return; }
+        if ((el = t.closest('[data-remove]'))) { removeFilter(el.dataset.remove); return; }
+        if ((el = t.closest('[data-seats]'))) { state.filters.seats = +el.dataset.seats; renderSeatsPills(); renderGrid(); return; }
+        if ((el = t.closest('[data-apply]'))) {
+          state.filters.category = el.dataset.apply;
+          renderFilterUI(); renderGrid();
+          $('#fleet').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        if ((el = t.closest('[data-mode]'))) { setMode(el.dataset.mode); return; }
+        if ((el = t.closest('[data-promo]'))) { applyPromo(el.dataset.promo); return; }
+        if ((el = t.closest('[data-view]'))) { setGallery(+el.dataset.view); return; }
+        if ((el = t.closest('[data-gallery]'))) { setGallery(($('#galleryMain') && state.galleryIdx !== undefined ? state.galleryIdx : 0) + (+el.dataset.gallery)); return; }
+        if ((el = t.closest('[data-tab]'))) { setTab(el.dataset.tab); return; }
+        if ((el = t.closest('[data-acc]'))) { toggleAcc(el); return; }
+        if ((el = t.closest('[data-cancel]'))) { cancelBooking(el.dataset.cancel, el); return; }
+        if ((el = t.closest('[data-copy]'))) { copyText(el.dataset.copy); return; }
+        if ((el = t.closest('[data-hero]'))) { setHero(+el.dataset.hero); startHero(); return; }
+        if ((el = t.closest('[data-user]'))) { handleUserAction(el.dataset.user); return; }
+
+        if (t.closest('#promoApply')) { applyPromo($('#promoInput').value); return; }
+        if (t.closest('#bkContinue')) { if (normalizeDates(true)) { syncSearchInputs(); renderBreakdown(); setStep(2); } return; }
+        if (t.closest('#bkBack')) { setStep(1); return; }
+        if (t.closest('#viewTripsBtn')) { closeDetail(); openTrips(); return; }
+        if (t.closest('#mobileBookBtn')) { const c = $('#bookingCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        if (t.closest('[data-share]')) { copyText(window.location.href.split('#')[0] + '#car=' + (state.activeCar ? state.activeCar.id : '')); return; }
+        if (t.closest('#heroPrev')) { setHero(heroIdx - 1); startHero(); return; }
+        if (t.closest('#heroNext')) { setHero(heroIdx + 1); startHero(); return; }
+        if (t.closest('#openFilters')) { toggleFilters(true); return; }
+        if (t.closest('#closeFilters') || t.closest('#applyFiltersMobile')) { toggleFilters(false); return; }
+        if (t.closest('#resetFilters')) { resetFilters(); toast('Filters reset', 'refresh'); return; }
+        if (t.closest('#savedBtn')) { state.filters.savedOnly = !state.filters.savedOnly; renderFilterUI(); renderGrid(); $('#fleet').scrollIntoView({ behavior: 'smooth' }); if (state.filters.savedOnly && !state.saved.size) toast('Tap the heart on any car to save it', 'heart'); return; }
+        if (t.closest('#tripsBtn')) { openTrips(); return; }
+        if (t.closest('#signInBtn') || t.closest('#signInBtnMobile')) { toggleMobileMenu(false); openAuth(); return; }
+        if (t.closest('#userBtn')) { $('#userMenu').classList.toggle('hidden'); return; }
+        if (t.closest('#menuBtn')) { toggleMobileMenu($('#mobileMenu').classList.contains('hidden')); return; }
+        if (t.closest('#viewGrid')) { setView('grid'); return; }
+        if (t.closest('#viewList')) { setView('list'); return; }
+        if (t.closest('#mobileMenu a')) { toggleMobileMenu(false); }
+      }
+
+      function setView(v) {
+        state.view = v;
+        const g = $('#viewGrid'), l = $('#viewList');
+        g.className = `w-8 h-8 rounded-lg grid place-items-center transition ${v === 'grid' ? 'bg-ink text-white' : 'text-ink-400 hover:text-ink'}`;
+        l.className = `w-8 h-8 rounded-lg grid place-items-center transition ${v === 'list' ? 'bg-ink text-white' : 'text-ink-400 hover:text-ink'}`;
+        renderGrid();
+      }
+
+      function toggleAcc(btn) {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', !open);
+        btn.nextElementSibling.classList.toggle('is-open', !open);
+        btn.querySelector('.acc-icon').classList.toggle('rotate-45', !open);
+      }
+
+      function handleUserAction(action) {
+        $('#userMenu').classList.add('hidden');
+        if (action === 'trips') openTrips();
+        else if (action === 'saved') { state.filters.savedOnly = true; renderFilterUI(); renderGrid(); $('#fleet').scrollIntoView({ behavior: 'smooth' }); }
+        else if (action === 'out') { state.user = null; store.set('drivo_user', null); renderUser(); toast('Signed out', 'info'); }
+      }
+
+      function onDocumentChange(e) {
+        const t = e.target;
+        if (t.dataset && t.dataset.bk) {
+          state.search[t.dataset.bk] = t.value;
+          normalizeDates(true);
+          syncSearchInputs();
+          refreshAll();
+          return;
+        }
+        if (t.dataset && t.dataset.addon) {
+          state.booking.addons[t.dataset.addon] = t.checked;
+          renderBreakdown();
+          return;
+        }
+        if (t.dataset && t.dataset.filter) {
+          const key = t.dataset.filter;
+          const arr = state.filters[key];
+          if (t.checked && !arr.includes(t.value)) arr.push(t.value);
+          if (!t.checked) state.filters[key] = arr.filter((x) => x !== t.value);
+          renderGrid();
+          return;
+        }
+        if (t.name === 'pay') { const cf = $('#cardFields'); if (cf) cf.classList.toggle('hidden', t.value !== 'card'); return; }
+        switch (t.id) {
+          case 'pickDate': case 'pickTime': case 'dropDate': case 'dropTime':
+            state.search.pickupDate = $('#pickDate').value || state.search.pickupDate;
+            state.search.pickupTime = $('#pickTime').value;
+            state.search.dropoffDate = $('#dropDate').value || state.search.dropoffDate;
+            state.search.dropoffTime = $('#dropTime').value;
+            normalizeDates(true);
+            syncSearchInputs();
+            refreshAll();
+            break;
+          case 'diffDrop':
+            $('#searchGrid').classList.toggle('diff-drop', t.checked);
+            $('#fDropLoc').classList.toggle('hidden', !t.checked);
+            if (!t.checked) { state.search.dropoff = state.search.pickup; ddDropoff.set(state.search.dropoff); }
+            break;
+          case 'sortSelect': state.sort = t.value; renderGrid(); break;
+          case 'currencySelect': setCurrency(t.value); break;
+          default: break;
+        }
+      }
+
+      function setCurrency(code) {
+        if (!CURRENCIES[code]) return;
+        state.currency = code;
+        store.set('drivo_currency', code);
+        $('#currencySelect').value = code;
+        $$('[data-usd]').forEach((el) => { el.textContent = money(+el.dataset.usd); });
+        refreshAll();
+        toast(`Prices shown in ${code}`, 'info');
+      }
+
+      function onDocumentInput(e) {
+        const t = e.target;
+        if (t.id === 'filterSearch') { state.filters.q = t.value; renderGrid(); return; }
+        if (t.id === 'priceRange') {
+          state.filters.maxPrice = +t.value;
+          t.style.setProperty('--val', ((t.value - 40) / (800 - 40)) * 100 + '%');
+          $('#priceLabel').textContent = t.value >= 800 ? 'Any price' : `Up to ${money(+t.value)}/day`;
+          clearTimeout(priceTimer);
+          priceTimer = setTimeout(renderGrid, 60);
+          return;
+        }
+        if (t.id === 'promoInput' && !t.value.trim() && state.booking.promo) { state.booking.promo = ''; renderBreakdown(); }
+      }
+      let priceTimer = null;
+
+      function onDocumentSubmit(e) {
+        if (e.target.id === 'searchForm') {
+          e.preventDefault();
+          if (!normalizeDates(true)) return;
+          syncSearchInputs();
+          state.filters.location = state.search.pickup;
+          refreshAll();
+          $('#fleet').scrollIntoView({ behavior: 'smooth' });
+          const n = filteredCars().length;
+          toast(`${n} car${n === 1 ? '' : 's'} available at ${LOC_BY_ID[state.search.pickup].name}`, 'mapPin');
+        } else if (e.target.id === 'driverForm') {
+          e.preventDefault();
+          submitDriver(e.target);
+        } else if (e.target.id === 'authForm') {
+          e.preventDefault();
+          const email = $('#authEmail').value.trim();
+          const pass = $('#authPass').value;
+          const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && pass.length >= 4;
+          $('#authError').classList.toggle('hidden', ok);
+          if (!ok) return;
+          const namePart = email.split('@')[0].replace(/[._-]+/g, ' ').trim() || 'Alex';
+          const name = namePart.replace(/\b\w/g, (c) => c.toUpperCase());
+          state.user = { name, email, initials: name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase() };
+          store.set('drivo_user', state.user);
+          renderUser();
+          closeAuth();
+          toast(`Welcome back, ${state.user.name.split(' ')[0]}`, 'user');
+        } else if (e.target.id === 'newsletterForm') {
+          e.preventDefault();
+          const email = $('#newsletterEmail').value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Please enter a valid email address', 'info'); return; }
+          $('#newsletterEmail').value = '';
+          toast('You’re in! Use code DRIVO10 for 10% off.', 'mail');
+        }
+      }
+
+      function onKeyDown(e) {
+        if (e.key === 'Escape') {
+          if (!$('#detailModal').classList.contains('hidden')) closeDetail();
+          else if (!$('#tripsDrawer').classList.contains('hidden')) closeTrips();
+          else if (!$('#authModal').classList.contains('hidden')) closeAuth();
+          else if (!$('#filtersBackdrop').classList.contains('hidden')) toggleFilters(false);
+          else if (!$('#mobileMenu').classList.contains('hidden')) toggleMobileMenu(false);
+          $$('.dd-menu').forEach((m) => m.classList.add('hidden'));
+          $('#userMenu').classList.add('hidden');
+        }
+        if (e.key === 'Enter' && e.target.id === 'promoInput') { e.preventDefault(); applyPromo(e.target.value); }
+      }
+
+      /* =====================================================================
+         INIT
+      ===================================================================== */
+      function initReveal() {
+        const els = $$('.reveal');
+        if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-visible')); return; }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+        }, { threshold: 0.12 });
+        els.forEach((el) => io.observe(el));
+      }
+
+      function initCounters() {
+        $$('[data-count]').forEach((el) => {
+          const target = +el.dataset.count;
+          const dec = +(el.dataset.dec || 0);
+          const suffix = el.dataset.suffix || '';
+          let start = null;
+          const dur = 1300;
+          const tick = (t) => {
+            if (!start) start = t;
+            const p = Math.min(1, (t - start) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * eased).toFixed(dec) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((en) => { if (en.isIntersecting) { requestAnimationFrame(tick); io.disconnect(); } });
+          });
+          io.observe(el);
+        });
+      }
+
+      function initNavSpy() {
+        const sections = ['hero', 'fleet', 'how', 'why', 'reviews', 'faq'].map((id) => document.getElementById(id)).filter(Boolean);
+        const links = $$('[data-nav]');
+        const setActive = (id) => links.forEach((l) => {
+          const on = l.dataset.nav === id;
+          l.classList.toggle('text-ink', on);
+          l.classList.toggle('bg-canvas', on);
+          l.classList.toggle('text-ink-500', !on);
+        });
+        if (!('IntersectionObserver' in window)) return;
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) setActive(en.target.id); });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        sections.forEach((s) => io.observe(s));
+        window.addEventListener('scroll', () => { $('#siteHeader').classList.toggle('shadow-soft', window.scrollY > 10); }, { passive: true });
+      }
+
+      function init() {
+        // hydrate static icons
+        $$('i[data-icon]').forEach((el) => { el.outerHTML = I(el.dataset.icon, el.className); });
+
+        // brands marquee
+        const brandHTML = BRANDS.map((b) => `<span class="font-display font-extrabold tracking-[0.2em] uppercase text-sm sm:text-base text-ink-300 hover:text-ink transition shrink-0">${b}</span>`).join('');
+        $('#brandTrack').innerHTML = brandHTML + brandHTML;
+
+        renderHero();
+        startHero();
+        const wrap = $('#heroWrap');
+        wrap.addEventListener('mouseenter', stopHero);
+        wrap.addEventListener('mouseleave', startHero);
+
+        // search form
+        ddPickup = setupDropdown($('#ddPickup'), {
+          items: LOCATIONS, value: state.search.pickup, label: 'Pick-up location',
+          onChange: (id) => { state.search.pickup = id; if (!$('#diffDrop').checked) { state.search.dropoff = id; ddDropoff.set(id); } updateTripSummaries(); }
+        });
+        ddDropoff = setupDropdown($('#ddDropoff'), {
+          items: LOCATIONS, value: state.search.dropoff, label: 'Return location',
+          onChange: (id) => { state.search.dropoff = id; }
+        });
+        $('#pickTime').innerHTML = timeOptions(state.search.pickupTime);
+        $('#dropTime').innerHTML = timeOptions(state.search.dropoffTime);
+        $('#currencySelect').value = state.currency;
+        syncSearchInputs();
+
+        renderFilterUI();
+        renderModeUI();
+        renderUser();
+        syncFavButtons();
+        updateBadges();
+        refreshAll();
+
+        document.addEventListener('click', onDocumentClick);
+        document.addEventListener('change', onDocumentChange);
+        document.addEventListener('input', onDocumentInput);
+        document.addEventListener('submit', onDocumentSubmit);
+        document.addEventListener('keydown', onKeyDown);
+        $('#filtersBackdrop').addEventListener('click', () => toggleFilters(false));
+
+        // simple card-number formatting in demo checkout
+        document.addEventListener('input', (e) => {
+          if (e.target.id === 'cardNum') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
+          if (e.target.id === 'cardExp') { const v = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.value = v.length > 2 ? v.slice(0, 2) + '/' + v.slice(2) : v; }
+        });
+
+        initReveal();
+        initCounters();
+        initNavSpy();
+
+        // deep link support: #car=porsche-911
+        const hash = window.location.hash;
+        if (hash.startsWith('#car=')) openCar(hash.slice(5));
+      }
+
+      // fallback illustration for images that fail to load
+      window.__fallback = (label) => {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9EEFC"/><stop offset="1" stop-color="#D3DCF8"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><g fill="none" stroke="#2F52F0" stroke-opacity=".6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M150 310 160 268q4-24 30-28l70-8q50-52 120-52t118 56l88 18q26 6 30 30l6 26"/><path d="M150 310h500"/><circle cx="250" cy="312" r="38" fill="#fff"/><circle cx="560" cy="312" r="38" fill="#fff"/></g><path d="M290 236q40-40 96-40t92 42Z" fill="#2F52F0" fill-opacity=".18"/><text x="400" y="430" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="600" fill="#4A5268">${String(label).replace(/[<>&"']/g, '')}</text></svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      };
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
